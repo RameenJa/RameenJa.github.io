@@ -346,7 +346,9 @@ html[data-cursor="custom"] [role="button"] {
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee 38s linear infinite;
+  /* Duration tracks PASSES_PER_HALF in Marquee.tsx: -50% now
+     covers four passes, so the same 38s would run four times faster. */
+  animation: marquee 64s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

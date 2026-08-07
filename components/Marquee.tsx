@@ -2,41 +2,50 @@ import { person } from "@/content/site";
 
 /**
  * A slim band of moving type under the hero. Two jobs: it stops the top of
- * the page being one static field of paper, and its movement is the cue
- * that there is more below.
+ * the page being one static field of paper, and its movement cues that
+ * there is more below.
  *
- * The track is duplicated and shifted by exactly -50%, which is what makes
- * the loop seamless. `aria-hidden` on the copy so a screen reader hears the
- * words once, not twice.
+ * The loop: the track holds two identical halves and slides by exactly
+ * -50%, so the second half arrives precisely where the first began. That is
+ * only seamless if a single half is at least as wide as the viewport —
+ * otherwise the tail runs out mid-screen and you get a gap before the text
+ * comes round again. One pass of the words measures ~866px, so a half of
+ * one pass left a 574px hole at 1440px wide and a 1694px hole on an
+ * ultrawide. Repeating the words per half fixes it at every screen size.
  */
+const PASSES_PER_HALF = 4; // ~3.4k px per half; covers ultrawide displays
+
 export default function Marquee() {
   const words = [person.name, ...person.roles, person.location];
 
-  const Run = ({ hidden = false }: { hidden?: boolean }) => (
+  const Half = ({ hidden = false }: { hidden?: boolean }) => (
     <span className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
-      {words.map((w, i) => (
-        <span key={`${w}-${i}`} className="flex shrink-0 items-center">
-          <span
-            className="display px-7 text-[clamp(1.375rem,2.6vw,2rem)] whitespace-nowrap"
-            style={{ color: "var(--color-on-dark)" }}
-          >
-            {w}
+      {Array.from({ length: PASSES_PER_HALF }).map((_, pass) =>
+        words.map((w, i) => (
+          <span key={`${pass}-${w}-${i}`} className="flex shrink-0 items-center">
+            <span
+              className="display px-7 text-[clamp(1.375rem,2.6vw,2rem)] whitespace-nowrap"
+              style={{ color: "var(--color-on-dark)" }}
+            >
+              {w}
+            </span>
+            <span
+              aria-hidden
+              className="inline-block h-1.5 w-1.5 shrink-0 rounded-full"
+              style={{ background: "var(--color-accent)" }}
+            />
           </span>
-          <span
-            aria-hidden
-            className="inline-block h-1.5 w-1.5 shrink-0 rounded-full"
-            style={{ background: "var(--color-accent)" }}
-          />
-        </span>
-      ))}
+        )),
+      )}
     </span>
   );
 
   return (
     <div className="band-dark overflow-hidden py-5">
+      {/* Only the first half is read out; the second is a visual duplicate. */}
       <div className="marquee-track">
-        <Run />
-        <Run hidden />
+        <Half />
+        <Half hidden />
       </div>
     </div>
   );

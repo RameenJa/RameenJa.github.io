@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
+import ParallaxFrame from "@/components/ParallaxFrame";
+import ScrollShowcase from "@/components/ScrollShowcase";
 import Reveal from "@/components/Reveal";
 import StatBlock from "@/components/StatBlock";
 import ReelSlot from "@/components/ReelSlot";
@@ -73,22 +75,32 @@ export default function Home() {
 
         <div className="gutter grid gap-5 md:grid-cols-12">
           <Reveal className="md:col-span-7">
-            <Frame photo={featured[0]} priority ratio="4 / 5" />
+            <ParallaxFrame src={featured[0].src} alt={featured[0].alt} ratio="4 / 5" priority sizes="(max-width: 768px) 100vw, 58vw" />
           </Reveal>
           <Reveal delay={90} className="md:col-span-5 md:pt-16">
-            <Frame photo={featured[1]} ratio="3 / 4" />
+            <ParallaxFrame src={featured[1].src} alt={featured[1].alt} ratio="3 / 4" sizes="(max-width: 768px) 100vw, 42vw" />
           </Reveal>
           <Reveal delay={40} className="md:col-span-4">
-            <Frame photo={featured[2]} ratio="3 / 4" />
+            <ParallaxFrame src={featured[2].src} alt={featured[2].alt} ratio="3 / 4" sizes="(max-width: 768px) 100vw, 34vw" />
           </Reveal>
           <Reveal delay={120} className="md:col-span-8 md:pt-10">
-            <Frame photo={featured[3]} ratio="16 / 10" />
+            <ParallaxFrame src={featured[3].src} alt={featured[3].alt} ratio="16 / 10" sizes="(max-width: 768px) 100vw, 66vw" strength={1.3} />
           </Reveal>
           <Reveal delay={60} className="md:col-span-6 md:col-start-4">
-            <Frame photo={featured[4]} ratio="4 / 5" />
+            <ParallaxFrame src={featured[4].src} alt={featured[4].alt} ratio="4 / 5" sizes="(max-width: 768px) 100vw, 50vw" />
           </Reveal>
         </div>
       </section>
+
+      {/* The scrubbed moment: this photograph grows to full bleed as you
+          scroll through it. One per page — a second would stop being a
+          moment. */}
+      <ScrollShowcase
+        photo={book[1]}
+        kicker="Portfolio"
+        line="See the full set of photographs →"
+        href="/portfolio"
+      />
 
       {/* Credibility wall. The one espresso band in the body of the page:
           it stops the paper field, and the names are the loudest proof
@@ -181,33 +193,3 @@ export default function Home() {
   );
 }
 
-function Frame({
-  photo,
-  ratio,
-  priority = false,
-}: {
-  photo: (typeof book)[number];
-  ratio: string;
-  priority?: boolean;
-}) {
-  return (
-    <figure>
-      <div
-        className="group relative overflow-hidden"
-        style={{ aspectRatio: ratio, background: "var(--color-sand)" }}
-        data-cursor-target="view"
-      >
-        <Image
-          src={photo.src}
-          alt={photo.alt}
-          fill
-          priority={priority}
-          sizes="(max-width: 768px) 100vw, 60vw"
-          className="object-cover transition-transform duration-[900ms] group-hover:scale-[1.03]"
-          style={{ transitionTimingFunction: "var(--ease-out-expo)" }}
-        />
-      </div>
-
-    </figure>
-  );
-}
