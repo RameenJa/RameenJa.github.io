@@ -2,14 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
-import ParallaxFrame from "@/components/ParallaxFrame";
 import ScrollShowcase from "@/components/ScrollShowcase";
 import ScrollDrift from "@/components/ScrollDrift";
 import Reveal from "@/components/Reveal";
 import StatBlock from "@/components/StatBlock";
 import ReelSlot from "@/components/ReelSlot";
 import MagneticLink from "@/components/MagneticLink";
-import { book, clientWall, credits, downloads, headshots, person } from "@/content/site";
+import { book, clientWall, credits, downloads, headshots } from "@/content/site";
 
 export default function Home() {
   const featured = book.slice(0, 5);
@@ -66,47 +65,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Selected work: an asymmetric run of five frames, not a card grid. */}
-      <section style={{ paddingBlock: "var(--section)" }}>
-        <div className="gutter mb-12 flex flex-wrap items-baseline justify-between gap-6">
-          <ScrollDrift x={40}>
-            <h2 className="display text-[var(--text-h2)]">Selected work</h2>
-          </ScrollDrift>
-          <MagneticLink
-            href="/portfolio"
-            className="label transition-colors duration-300"
-            strength={0.3}
-          >
-            <span style={{ color: "var(--color-accent-ink)" }}>See the full book →</span>
-          </MagneticLink>
-        </div>
-
-        <div className="gutter grid gap-5 md:grid-cols-12">
-          <Reveal className="md:col-span-7">
-            <ParallaxFrame src={featured[0].src} alt={featured[0].alt} ratio="4 / 5" priority sizes="(max-width: 768px) 100vw, 58vw" />
-          </Reveal>
-          <Reveal delay={90} className="md:col-span-5 md:pt-16">
-            <ParallaxFrame src={featured[1].src} alt={featured[1].alt} ratio="3 / 4" sizes="(max-width: 768px) 100vw, 42vw" />
-          </Reveal>
-          <Reveal delay={40} className="md:col-span-4">
-            <ParallaxFrame src={featured[2].src} alt={featured[2].alt} ratio="3 / 4" sizes="(max-width: 768px) 100vw, 34vw" />
-          </Reveal>
-          <Reveal delay={120} className="md:col-span-8 md:pt-10">
-            <ParallaxFrame src={featured[3].src} alt={featured[3].alt} ratio="16 / 10" sizes="(max-width: 768px) 100vw, 66vw" strength={1.3} />
-          </Reveal>
-          <Reveal delay={60} className="md:col-span-6 md:col-start-4">
-            <ParallaxFrame src={featured[4].src} alt={featured[4].alt} ratio="4 / 5" sizes="(max-width: 768px) 100vw, 50vw" />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* The scrubbed moment: this photograph grows to full bleed as you
-          scroll through it. One per page — a second would stop being a
-          moment. */}
+      {/* The single portfolio moment on the home page. It replaced a grid
+          of five frames that were themselves five of the nine photographs
+          on /portfolio, sitting under a second link to that same page: the
+          work appeared twice and the call to action appeared twice. One
+          photograph, scrubbed to full bleed, one link. */}
       <ScrollShowcase
         photo={book[1]}
-        kicker="Portfolio"
-        line="See the full set of photographs →"
+        kicker="Selected work"
+        line="See the full portfolio →"
         href="/portfolio"
       />
 

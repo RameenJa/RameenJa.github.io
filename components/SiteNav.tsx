@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { nav, person } from "@/content/site";
 
 /**
@@ -12,16 +12,26 @@ import { nav, person } from "@/content/site";
 export default function SiteNav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [lifted, setLifted] = useState(false);
+  const header = useRef<HTMLElement>(null);
 
+  /* The lifted state is a DOM attribute, not React state. Storing it in
+     state meant a setState on every scroll event and a re-render of the
+     whole nav with it; this writes one attribute and lets CSS do the rest.
+     It also settles the lint rule against setState inside an effect body. */
   useEffect(() => {
-    const onScroll = () => setLifted(window.scrollY > 16);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const el = header.current;
+    if (!el) return;
+    let lifted: boolean | null = null;
+    const sync = () => {
+      const next = window.scrollY > 16;
+      if (next === lifted) return;
+      lifted = next;
+      el.dataset.lifted = String(next);
+    };
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+    return () => window.removeEventListener("scroll", sync);
   }, []);
-
-  useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -32,13 +42,10 @@ export default function SiteNav() {
 
   return (
     <header
-      className="fixed inset-x-0 top-0 transition-shadow duration-500"
-      style={{
-        zIndex: "var(--z-sticky)",
-        background: "color-mix(in oklab, var(--color-bg) 92%, transparent)",
-        backdropFilter: "blur(12px)",
-        borderBottom: `1px solid ${lifted || open ? "var(--color-line)" : "transparent"}`,
-      }}
+      ref={header}
+      data-open={open || undefined}
+      className="site-nav fixed inset-x-0 top-0"
+      style={{ zIndex: "var(--z-sticky)" }}
     >
       <div className="gutter flex items-center justify-between py-4">
         <Link
@@ -104,6 +111,7 @@ export default function SiteNav() {
             <Link
               key={item.href}
               href={item.href}
+              onClick={() => setOpen(false)}
               className="display py-2 text-[2rem]"
               style={{ color: pathname === item.href ? "var(--color-accent-ink)" : "var(--color-ink)" }}
             >
@@ -112,6 +120,7 @@ export default function SiteNav() {
           ))}
           <Link
             href="/contact"
+            onClick={() => setOpen(false)}
             className="display py-2 text-[2rem]"
             style={{ color: pathname === "/contact" ? "var(--color-accent-ink)" : "var(--color-ink)" }}
           >

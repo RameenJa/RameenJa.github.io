@@ -15,13 +15,16 @@ import { person } from "@/content/site";
  */
 const PASSES_PER_HALF = 4; // ~3.4k px per half; covers ultrawide displays
 
-export default function Marquee() {
-  const words = [person.name, ...person.roles, person.location];
+const WORDS = [person.name, ...person.roles, person.location];
 
-  const Half = ({ hidden = false }: { hidden?: boolean }) => (
+/* Declared outside Marquee: a component created during render is a new
+   component type on every render, so React remounts it and the marquee
+   animation restarts from zero. */
+function Half({ hidden = false }: { hidden?: boolean }) {
+  return (
     <span className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
       {Array.from({ length: PASSES_PER_HALF }).map((_, pass) =>
-        words.map((w, i) => (
+        WORDS.map((w, i) => (
           <span key={`${pass}-${w}-${i}`} className="flex shrink-0 items-center">
             <span
               className="display px-7 text-[clamp(1.375rem,2.6vw,2rem)] whitespace-nowrap"
@@ -39,7 +42,9 @@ export default function Marquee() {
       )}
     </span>
   );
+}
 
+export default function Marquee() {
   return (
     <div className="band-dark overflow-hidden py-5">
       {/* Only the first half is read out; the second is a visual duplicate. */}

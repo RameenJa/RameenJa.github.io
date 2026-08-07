@@ -356,3 +356,27 @@ html[data-cursor="custom"] [role="button"] {
     animation: none;
   }
 }
+
+/* Nav. The hairline appears once the page has moved; driven by a data
+   attribute so scrolling never re-renders React. */
+.site-nav {
+  background: color-mix(in oklab, var(--color-bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.4s var(--ease-out-quart);
+}
+
+.site-nav[data-lifted="true"],
+.site-nav[data-open] {
+  border-bottom-color: var(--color-line);
+}
+
+/* Sideways drift must never widen the document.
+   `overflow-x: clip`, not `hidden`: clip does not create a scroll
+   container, so `position: sticky` inside (the scrubbed showcase) still
+   references the viewport and keeps working. Tuning the drift distances
+   down only made the overflow smaller and intermittent, since how far
+   content has travelled depends on where you are on the page. */
+main {
+  overflow-x: clip;
+}
