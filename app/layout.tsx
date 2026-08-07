@@ -3,7 +3,6 @@ import { Bodoni_Moda, Archivo } from "next/font/google";
 import "./globals.css";
 import CustomCursor from "@/components/CustomCursor";
 import Grain from "@/components/Grain";
-import SmoothScroll from "@/components/SmoothScroll";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import { contentIsReal, person, siteUrl } from "@/content/site";
@@ -56,7 +55,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <SmoothScroll />
         <Grain />
         <CustomCursor />
         <SiteNav />

@@ -155,8 +155,11 @@ export default function Home() {
         </ol>
       </section>
 
-      {/* Headshot teaser + the close. */}
-      <section className="gutter" style={{ paddingBottom: "var(--section)" }}>
+      {/* Headshot teaser, the last block before the footer. Its bottom
+          padding is deliberately short: a full --section under it left an
+          empty slab of paper above the dark band, which read as a mistake
+          rather than as breathing room. */}
+      <section className="gutter" style={{ paddingBottom: "clamp(2.5rem, 5vw, 4rem)" }}>
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
           <Reveal>
             <div className="grid grid-cols-3 gap-4 lg:grid-cols-3">

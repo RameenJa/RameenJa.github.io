@@ -3,29 +3,35 @@
 /**
  * One scroll listener and one rAF loop for the whole page.
  *
- * Every scroll-linked effect on the site registers here instead of adding
- * its own listener. A dozen components each attaching their own handler is
- * how a page starts to feel heavy, and the work has to be batched into one
- * frame to avoid layout thrash anyway.
+ * The critical rule here: **no layout reads inside the frame loop.** The
+ * first version called getBoundingClientRect() per element per frame, which
+ * forces a synchronous layout on every one — the classic cause of scroll
+ * jank, and exactly what the comment then warned against. Geometry is now
+ * measured once per element and refreshed only on resize, on load, and when
+ * an element enters view. Each frame reads `window.scrollY` and does
+ * arithmetic, nothing more.
  *
  * Each subscriber is called with `p`, its progress through the viewport:
  *   0   the element's top edge is at the bottom of the screen
  *   0.5 the element is centred
  *   1   the element's bottom edge is at the top of the screen
  *
- * Subscribers must only write transform and opacity. Anything that triggers
- * layout inside this loop costs frames on every scroll.
+ * Subscribers must only write transform and opacity.
  */
 
 type Entry = {
   el: HTMLElement;
   onFrame: (p: number) => void;
   visible: boolean;
+  /** Cached document-space geometry. Never read during a frame. */
+  top: number;
+  height: number;
 };
 
 const entries = new Set<Entry>();
 let frame = 0;
 let observer: IntersectionObserver | null = null;
+let viewportH = 0;
 
 export function prefersReducedMotion() {
   return (
@@ -34,19 +40,28 @@ export function prefersReducedMotion() {
   );
 }
 
-function progressOf(el: HTMLElement) {
-  const r = el.getBoundingClientRect();
-  const vh = window.innerHeight || 1;
-  const total = vh + r.height; // entering at the bottom → leaving at the top
-  const travelled = vh - r.top;
-  return Math.min(1, Math.max(0, travelled / total));
+/** The only place that touches layout. Called outside the frame loop. */
+function measure(e: Entry) {
+  const r = e.el.getBoundingClientRect();
+  e.top = r.top + window.scrollY;
+  e.height = r.height;
+}
+
+function measureAll() {
+  viewportH = window.innerHeight || 1;
+  for (const e of entries) measure(e);
+  schedule();
 }
 
 function tick() {
   frame = 0;
+  const y = window.scrollY; // cheap; does not force layout
   for (const e of entries) {
     if (!e.visible) continue;
-    e.onFrame(progressOf(e.el));
+    const total = viewportH + e.height;
+    const travelled = y + viewportH - e.top;
+    const p = travelled / total;
+    e.onFrame(p < 0 ? 0 : p > 1 ? 1 : p);
   }
 }
 
@@ -63,11 +78,10 @@ function ensureObserver() {
         for (const e of entries) {
           if (e.el !== r.target) continue;
           e.visible = r.isIntersecting;
-          // Settle it the moment it appears, so it is never caught
-          // mid-effect from an earlier scroll position.
-          if (r.isIntersecting) e.onFrame(progressOf(e.el));
+          if (r.isIntersecting) measure(e); // geometry may have shifted
         }
       }
+      schedule();
     },
     { rootMargin: "20% 0px 20% 0px" },
   );
@@ -77,24 +91,28 @@ function ensureObserver() {
 export function subscribe(el: HTMLElement, onFrame: (p: number) => void) {
   if (prefersReducedMotion()) return () => {};
 
-  const entry: Entry = { el, onFrame, visible: false };
+  const entry: Entry = { el, onFrame, visible: false, top: 0, height: 0 };
   entries.add(entry);
-
-  const io = ensureObserver();
-  io.observe(el);
+  ensureObserver().observe(el);
 
   if (entries.size === 1) {
+    viewportH = window.innerHeight || 1;
     window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule, { passive: true });
+    window.addEventListener("resize", measureAll, { passive: true });
+    // Images changing the page height would invalidate every cached offset.
+    window.addEventListener("load", measureAll);
   }
+
+  measure(entry);
   schedule();
 
   return () => {
     entries.delete(entry);
-    io.unobserve(el);
+    observer?.unobserve(el);
     if (entries.size === 0) {
       window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
+      window.removeEventListener("resize", measureAll);
+      window.removeEventListener("load", measureAll);
       if (frame) cancelAnimationFrame(frame);
       frame = 0;
     }

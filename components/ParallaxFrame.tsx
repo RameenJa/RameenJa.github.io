@@ -60,7 +60,7 @@ export default function ParallaxFrame({
       <div
         ref={inner}
         className="absolute"
-        style={{ inset: `${-OVER * 50}% 0`, willChange: "transform" }}
+        style={{ inset: `${-OVER * 50}% 0` }}
       >
         <Image src={src} alt={alt} fill priority={priority} sizes={sizes} className="object-cover" />
       </div>

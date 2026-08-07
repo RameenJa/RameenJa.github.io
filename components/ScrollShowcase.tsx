@@ -46,10 +46,10 @@ export default function ScrollShowcase({
       const t = Math.min(1, Math.max(0, (p - 0.14) / 0.74));
       const eased = 1 - Math.pow(1 - t, 3);
 
+      // Transform only. Writing border-radius each frame forces a style
+      // recalc and a repaint of a full-screen layer, every frame.
       const scale = 0.62 + eased * 0.38; // 62% → full bleed
-      const radius = (1 - eased) * 14;
       m.style.transform = `scale(${scale.toFixed(4)})`;
-      m.style.borderRadius = `${radius.toFixed(1)}px`;
 
       const fade = Math.min(1, Math.max(0, (eased - 0.55) / 0.35));
       c.style.opacity = fade.toFixed(3);
@@ -71,7 +71,7 @@ export default function ScrollShowcase({
         <div
           ref={media}
           className="absolute inset-0 overflow-hidden will-change-transform"
-          style={{ transform: "scale(0.62)", borderRadius: 14, background: "var(--color-sand)" }}
+          style={{ transform: "scale(0.62)", background: "var(--color-sand)" }}
         >
           <Image
             src={photo.src}
