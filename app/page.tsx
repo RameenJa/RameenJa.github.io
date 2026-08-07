@@ -1,69 +1,211 @@
 import Image from "next/image";
+import Link from "next/link";
+import Hero from "@/components/Hero";
+import Reveal from "@/components/Reveal";
+import StatBlock from "@/components/StatBlock";
+import VideoFrame from "@/components/VideoFrame";
+import MagneticLink from "@/components/MagneticLink";
+import { book, clientWall, credits, downloads, headshots, person, reel } from "@/content/site";
 
 export default function Home() {
+  const featured = book.slice(0, 5);
+  const recent = credits.slice(0, 4);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <>
+      <Hero />
+
+      {/* The reel sits immediately under the fold. Casting leads with it. */}
+      <section className="gutter" style={{ paddingBlock: "clamp(4rem, 8vw, 7rem)" }}>
+        <Reveal>
+          <VideoFrame src={reel.src} poster={reel.poster} title={reel.title} meta={reel.meta} />
+        </Reveal>
+      </section>
+
+      {/* Facts before pictures. Six seconds to decide. */}
+      <section className="gutter" style={{ paddingBottom: "var(--section)" }}>
+        <Reveal>
+          <StatBlock />
+        </Reveal>
+
+        <Reveal delay={120}>
+          <div className="mt-14 flex flex-wrap gap-3">
+            {downloads.map((d) => (
+              <a
+                key={d.file}
+                href={d.file}
+                download
+                data-cursor-target="link"
+                className="group inline-flex items-baseline gap-2.5 rounded-full px-5 py-2.5 text-[0.875rem] transition-colors duration-300"
+                style={{ border: "1px solid var(--color-line)", color: "var(--color-ink)" }}
+              >
+                {d.label}
+                <span className="label" style={{ fontSize: "0.6875rem" }}>
+                  {d.meta}
+                </span>
+                <span aria-hidden style={{ color: "var(--color-practical)" }}>
+                  ↓
+                </span>
+              </a>
+            ))}
+          </div>
+        </Reveal>
+      </section>
+
+      {/* Selected work: an asymmetric run of five frames, not a card grid. */}
+      <section style={{ paddingBottom: "var(--section)" }}>
+        <div className="gutter mb-12 flex flex-wrap items-baseline justify-between gap-6">
+          <h2 className="display text-[var(--text-h2)]">Selected work</h2>
+          <MagneticLink
+            href="/portfolio"
+            className="label transition-colors duration-300"
+            strength={0.3}
+          >
+            <span style={{ color: "var(--color-key)" }}>See the full book →</span>
+          </MagneticLink>
+        </div>
+
+        <div className="gutter grid gap-5 md:grid-cols-12">
+          <Reveal className="md:col-span-7">
+            <Frame photo={featured[0]} priority ratio="4 / 5" />
+          </Reveal>
+          <Reveal delay={90} className="md:col-span-5 md:pt-16">
+            <Frame photo={featured[1]} ratio="3 / 4" />
+          </Reveal>
+          <Reveal delay={40} className="md:col-span-4">
+            <Frame photo={featured[2]} ratio="3 / 4" />
+          </Reveal>
+          <Reveal delay={120} className="md:col-span-8 md:pt-10">
+            <Frame photo={featured[3]} ratio="16 / 10" />
+          </Reveal>
+          <Reveal delay={60} className="md:col-span-6 md:col-start-4">
+            <Frame photo={featured[4]} ratio="4 / 5" />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Credibility wall. Names set in the display face, no logo files needed. */}
+      <section
+        className="gutter"
+        style={{ paddingBlock: "clamp(4rem, 8vw, 6rem)", borderBlock: "1px solid var(--color-line)" }}
+      >
+        <p className="label mb-9">Worked with</p>
+        <ul className="flex flex-wrap items-baseline gap-x-10 gap-y-4">
+          {clientWall.map((c) => (
+            <li key={c} className="display text-[clamp(1.25rem,2.6vw,1.875rem)]" style={{ color: "var(--color-ink-2)" }}>
+              {c}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Recent credits, abbreviated. The full list lives on /film. */}
+      <section className="gutter" style={{ paddingBlock: "var(--section)" }}>
+        <div className="mb-12 flex flex-wrap items-baseline justify-between gap-6">
+          <h2 className="display text-[var(--text-h2)]">Recent credits</h2>
+          <MagneticLink href="/film" className="label" strength={0.3}>
+            <span style={{ color: "var(--color-key)" }}>All film &amp; campaigns →</span>
+          </MagneticLink>
+        </div>
+
+        <ol>
+          {recent.map((c, i) => (
+            <Reveal as="li" key={c.title} delay={i * 60}>
+              <div
+                className="grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 py-5 sm:grid-cols-[7rem_1fr_auto]"
+                style={{ borderBottom: "1px solid var(--color-line)" }}
+              >
+                <span
+                  className="label order-1 sm:order-none"
+                  style={{ color: "var(--color-ink-3)", fontVariantNumeric: "tabular-nums" }}
+                >
+                  {c.year}
+                </span>
+                <div className="order-0 col-span-2 sm:order-none sm:col-span-1">
+                  <h3 className="display text-[clamp(1.25rem,2.2vw,1.625rem)]">{c.title}</h3>
+                  <p className="text-[0.9375rem]" style={{ color: "var(--color-ink-3)" }}>
+                    {c.role} · {c.house}
+                  </p>
+                </div>
+                <span className="label order-2 text-right sm:order-none" style={{ color: "var(--color-key)" }}>
+                  {c.kind}
+                </span>
+              </div>
+            </Reveal>
+          ))}
+        </ol>
+      </section>
+
+      {/* Headshot teaser + the close. */}
+      <section className="gutter" style={{ paddingBottom: "var(--section)" }}>
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
+          <Reveal>
+            <div className="grid grid-cols-2 gap-4">
+              {headshots.slice(0, 4).map((h) => (
+                <div key={h.src} className="relative" style={{ aspectRatio: "3 / 4", background: "var(--color-surface)" }}>
+                  <Image src={h.src} alt={h.alt} fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover" />
+                </div>
+              ))}
+            </div>
+          </Reveal>
+
+          <Reveal delay={100}>
+            <h2 className="display text-[var(--text-h2)]">Headshots</h2>
+            <p className="measure mt-5" style={{ color: "var(--color-ink-2)" }}>
+              Theatrical, commercial and beauty, plus current digitals shot without makeup. Every file
+              on the headshots page downloads at print resolution.
+            </p>
+            <Link
+              href="/headshots"
+              data-cursor-target="link"
+              className="label mt-8 inline-block"
+              style={{ color: "var(--color-key)" }}
+            >
+              Open the headshots →
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* No closing contact block here on purpose. The footer already ends
+          every page with the address set at display size; stacking two
+          giant mailto links 200px apart reads as a mistake. */}
+    </>
+  );
+}
+
+function Frame({
+  photo,
+  ratio,
+  priority = false,
+}: {
+  photo: (typeof book)[number];
+  ratio: string;
+  priority?: boolean;
+}) {
+  return (
+    <figure>
+      <div
+        className="group relative overflow-hidden"
+        style={{ aspectRatio: ratio, background: "var(--color-surface)" }}
+        data-cursor-target="view"
+      >
         <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+          src={photo.src}
+          alt={photo.alt}
+          fill
+          priority={priority}
+          sizes="(max-width: 768px) 100vw, 60vw"
+          className="object-cover transition-transform duration-[900ms] group-hover:scale-[1.03]"
+          style={{ transitionTimingFunction: "var(--ease-out-expo)" }}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </div>
+      <figcaption className="mt-3 flex items-baseline justify-between gap-4">
+        <span className="text-[0.875rem]" style={{ color: "var(--color-ink-2)" }}>
+          {photo.caption}
+        </span>
+        <span className="label">{photo.tag}</span>
+      </figcaption>
+    </figure>
   );
 }

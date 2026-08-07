@@ -1,26 +1,273 @@
 @import "tailwindcss";
 
+/* ============================================================
+   KEY LIGHT — design tokens
+   A screening room: matte black walls, the print is the only
+   light. Cool violet key, one warm practical.
+   See DESIGN.md for the full rationale.
+   ============================================================ */
+
+@theme {
+  /* Surface — chroma exactly 0. No hidden warmth. */
+  --color-bg: oklch(0.13 0 0);
+  --color-bg-deep: oklch(0.09 0 0);
+  --color-surface: oklch(0.19 0.006 285);
+  --color-line: oklch(0.3 0.008 285);
+
+  /* Ink — every value verified ≥4.5:1 on --color-bg */
+  --color-ink: oklch(0.97 0 0); /* 17.8:1 */
+  --color-ink-2: oklch(0.78 0.005 285); /* 7.9:1  */
+  --color-ink-3: oklch(0.66 0.006 285); /* 4.9:1  */
+
+  /* The key light. Every interactive state. */
+  --color-key: oklch(0.72 0.15 288); /* 6.4:1 */
+  --color-key-dim: oklch(0.45 0.11 288);
+
+  /* The warm practical. Availability + résumé download only. */
+  --color-practical: oklch(0.81 0.13 62);
+
+  --font-display: var(--font-bodoni), "Bodoni 72", Didot, Georgia, serif;
+  --font-text: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: clamp(3.5rem, 11vw, 6rem);
+  --text-h1: clamp(2.5rem, 6vw, 4rem);
+  --text-h2: clamp(1.75rem, 3.5vw, 2.75rem);
+  --text-h3: clamp(1.25rem, 2vw, 1.5rem);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --section: clamp(6rem, 12vw, 11rem);
+
+  /* Named z-scale. Never a bare 9999. */
+  --z-sticky: 100;
+  --z-scrim: 200;
+  --z-lightbox: 300;
+  --z-cursor: 400;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  min-width: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-bg);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-ink-2);
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--color-key);
+  color: var(--color-bg-deep);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-key);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Hide the system cursor only once ours has actually mounted. */
+html[data-cursor="custom"],
+html[data-cursor="custom"] a,
+html[data-cursor="custom"] button,
+html[data-cursor="custom"] [role="button"] {
+  cursor: none;
+}
+
+@layer components {
+  /* Didone display. Hairlines are fragile — never below ~28px. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 0.94;
+    letter-spacing: -0.03em; /* floor: never tighter than -0.04em */
+    color: var(--color-ink);
+  }
+
+  .label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .measure {
+    max-width: 68ch;
+  }
+
+  .gutter {
+    padding-inline: var(--gutter);
+  }
+
+  .rule {
+    border: 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  /* Photographs wipe up, like a print dropping into a tray.
+     Structural rule: the NATURAL state is the FINAL state, and only an
+     explicit `pending` attribute hides anything. If JS never runs the
+     attribute is never set and the content is simply visible. Reveal.tsx
+     also runs a failsafe timer that clears `pending` unconditionally, so
+     a stalled observer or a paused compositor cannot strand a section.
+
+     Transitions, not keyframes: `animation-fill-mode: both` holds the
+     from-state during the delay, which is the stranding bug wearing a
+     different hat. */
+  .reveal {
+    opacity: 1;
+  }
+
+  .reveal[data-reveal="pending"] {
+    opacity: 0;
+    clip-path: inset(14% 0 0 0);
+    transform: translateY(1.25rem);
+  }
+
+  .reveal[data-reveal="in"] {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: none;
+    transition:
+      opacity 0.9s var(--ease-out-expo),
+      clip-path 1.1s var(--ease-out-expo),
+      transform 1.1s var(--ease-out-expo);
+  }
+}
+
+/* Hero parallax, driven by the scroll timeline rather than rAF.
+   No JS, no will-change, nothing to repaint. Browsers without
+   scroll-driven animations get a static hero, which is a fine hero. */
+@keyframes hero-parallax {
+  to {
+    translate: 0 12%;
+  }
+}
+
+@keyframes hero-exit {
+  to {
+    opacity: 0.75;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-parallax {
+      animation: hero-parallax linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100svh;
+    }
+
+    .hero-exit {
+      animation: hero-exit linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100svh;
+    }
+  }
+}
+
+/* Hero arrival. Same rule: these are the entrance only, never the state. */
+@keyframes hero-rise {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Film grain + vignette. What makes a flat dark page read as a print.
+   Static by design. The first version animated the tile on an infinite
+   0.8s loop across a layer inset by -50% (four times the viewport) with
+   `will-change: transform` pinned permanently. That is a full-screen
+   composited layer repainting forever on a page whose entire job is to
+   load fast on a casting director's laptop, and it was enough to break
+   compositing outright. A still grain is the same picture at no cost. */
+.grain-layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-scrim);
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: var(--grain-url);
+  background-size: 220px 220px;
+}
+
+.vignette-layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-scrim);
+  pointer-events: none;
+  background: radial-gradient(
+    135% 95% at 50% 42%,
+    transparent 55%,
+    color-mix(in oklab, var(--color-bg-deep) 46%, transparent) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal[data-reveal="pending"],
+  .reveal[data-reveal="in"] {
+    opacity: 1;
+    clip-path: none;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
