@@ -29,7 +29,7 @@ export default function HeadshotsPage() {
               <span className="label" style={{ fontSize: "0.6875rem" }}>
                 {zip.meta}
               </span>
-              <span aria-hidden style={{ color: "var(--color-practical)" }}>
+              <span aria-hidden style={{ color: "var(--color-accent-ink)" }}>
                 ↓
               </span>
             </a>

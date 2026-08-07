@@ -33,7 +33,7 @@ export default function Gallery({
         <div
           className="relative overflow-hidden"
           style={{
-            background: "var(--color-surface)",
+            background: "var(--color-sand)",
             aspectRatio: variant === "grid" ? "3 / 4" : `${photo.w} / ${photo.h}`,
           }}
         >

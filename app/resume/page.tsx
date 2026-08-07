@@ -31,7 +31,7 @@ export default function ResumePage() {
               download
               data-cursor-target="link"
               className="inline-flex items-baseline gap-2.5 rounded-full px-5 py-2.5 text-[0.875rem]"
-              style={{ border: "1px solid var(--color-practical)", color: "var(--color-practical)" }}
+              style={{ border: "1px solid var(--color-accent-ink)", color: "var(--color-accent-ink)" }}
             >
               Download résumé
               <span className="label" style={{ fontSize: "0.6875rem", color: "inherit", opacity: 0.75 }}>
@@ -49,7 +49,7 @@ export default function ResumePage() {
             <StatBlock />
           </Reveal>
           <Reveal delay={100}>
-            <div className="relative" style={{ aspectRatio: "3 / 4", background: "var(--color-surface)" }}>
+            <div className="relative" style={{ aspectRatio: "3 / 4", background: "var(--color-sand)" }}>
               <Image
                 src={headshots[0].src}
                 alt={headshots[0].alt}
@@ -70,7 +70,7 @@ export default function ResumePage() {
         <div className="space-y-14">
           {grouped.map((group) => (
             <Reveal key={group.kind}>
-              <h3 className="label mb-5" style={{ color: "var(--color-key)" }}>
+              <h3 className="label mb-5" style={{ color: "var(--color-accent-ink)" }}>
                 {group.kind}
               </h3>
               {/* table-layout: fixed with an explicit colgroup. Auto layout
@@ -179,7 +179,7 @@ export default function ResumePage() {
               className="inline-flex items-baseline gap-2 rounded-full px-4 py-2 text-[0.875rem]"
               style={{ border: "1px solid var(--color-line)", color: "var(--color-ink)" }}
             >
-              {d.label} <span aria-hidden style={{ color: "var(--color-practical)" }}>↓</span>
+              {d.label} <span aria-hidden style={{ color: "var(--color-accent-ink)" }}>↓</span>
             </a>
           ))}
         </div>

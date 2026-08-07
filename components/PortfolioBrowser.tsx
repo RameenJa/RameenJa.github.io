@@ -26,9 +26,9 @@ export default function PortfolioBrowser() {
               onClick={() => setFilter(f)}
               className="inline-flex items-baseline gap-2 rounded-full px-4 py-2 text-[0.875rem] transition-colors duration-300"
               style={{
-                border: `1px solid ${active ? "var(--color-key)" : "var(--color-line)"}`,
-                color: active ? "var(--color-key)" : "var(--color-ink-2)",
-                backgroundColor: active ? "color-mix(in oklab, var(--color-key) 12%, transparent)" : "transparent",
+                border: `1px solid ${active ? "var(--color-accent-ink)" : "var(--color-line)"}`,
+                color: active ? "var(--color-accent-ink)" : "var(--color-ink-2)",
+                backgroundColor: active ? "color-mix(in oklab, var(--color-accent-ink) 12%, transparent)" : "transparent",
               }}
             >
               {f}

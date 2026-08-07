@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { nav, person, downloads } from "@/content/site";
 
+/** The one espresso band every page ends on. */
 export default function SiteFooter() {
   return (
-    <footer style={{ background: "var(--color-bg-deep)", borderTop: "1px solid var(--color-line)" }}>
+    <footer className="band-dark">
       <div className="gutter pt-24 pb-14">
         <div className="grid gap-16 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div>
@@ -12,16 +13,15 @@ export default function SiteFooter() {
               href={`mailto:${person.email}`}
               data-cursor-target="link"
               className="display block text-[clamp(1.75rem,4.5vw,3rem)] transition-colors duration-300"
-              style={{ color: "var(--color-ink)" }}
             >
               {person.email}
             </a>
             {person.agency ? (
-              <p className="mt-5 text-sm" style={{ color: "var(--color-ink-3)" }}>
+              <p className="mt-5 text-sm" style={{ color: "var(--color-on-dark-2)" }}>
                 Represented by {person.agency.name} · {person.agency.contact} · {person.agency.email}
               </p>
             ) : (
-              <p className="mt-5 text-sm" style={{ color: "var(--color-ink-3)" }}>
+              <p className="mt-5 text-sm" style={{ color: "var(--color-on-dark-2)" }}>
                 Direct enquiries only. {person.location}.
               </p>
             )}
@@ -35,8 +35,8 @@ export default function SiteFooter() {
                   <Link
                     href={item.href}
                     data-cursor-target="link"
-                    className="inline-block py-1 text-[0.9375rem] transition-colors duration-300 hover:text-[var(--color-key)]"
-                    style={{ color: "var(--color-ink-2)" }}
+                    className="inline-block py-1 text-[0.9375rem] transition-colors duration-300"
+                    style={{ color: "var(--color-on-dark-2)" }}
                   >
                     {item.label}
                   </Link>
@@ -54,11 +54,13 @@ export default function SiteFooter() {
                     href={d.file}
                     download
                     data-cursor-target="link"
-                    className="inline-block py-1 text-[0.9375rem] transition-colors duration-300 hover:text-[var(--color-key)]"
-                    style={{ color: "var(--color-ink-2)" }}
+                    className="inline-block py-1 text-[0.9375rem] transition-colors duration-300"
+                    style={{ color: "var(--color-on-dark-2)" }}
                   >
                     {d.label}{" "}
-                    <span style={{ color: "var(--color-ink-3)", fontSize: "0.8125rem" }}>{d.meta}</span>
+                    <span style={{ color: "var(--color-on-dark-2)", opacity: 0.72, fontSize: "0.8125rem" }}>
+                      {d.meta}
+                    </span>
                   </a>
                 </li>
               ))}
@@ -69,8 +71,8 @@ export default function SiteFooter() {
                     target="_blank"
                     rel="noreferrer noopener"
                     data-cursor-target="link"
-                    className="inline-block py-1 text-[0.9375rem] transition-colors duration-300 hover:text-[var(--color-key)]"
-                    style={{ color: "var(--color-ink-2)" }}
+                    className="inline-block py-1 text-[0.9375rem] transition-colors duration-300"
+                    style={{ color: "var(--color-on-dark-2)" }}
                   >
                     Instagram
                   </a>
@@ -80,7 +82,10 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        <hr className="rule mt-20 mb-6" />
+        <hr
+          className="mt-20 mb-6"
+          style={{ border: 0, borderTop: "1px solid color-mix(in oklab, var(--color-on-dark) 20%, transparent)" }}
+        />
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <p className="label">
             © {new Date().getFullYear()} {person.name}

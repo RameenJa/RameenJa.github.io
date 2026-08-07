@@ -78,16 +78,18 @@ export default function Lightbox({
       aria-label={`${photo.caption ?? "Photograph"}, ${index + 1} of ${photos.length}`}
       tabIndex={-1}
       className="fixed inset-0 flex flex-col"
-      style={{ zIndex: "var(--z-lightbox)", background: "color-mix(in oklab, var(--color-bg-deep) 96%, transparent)" }}
+      style={{ zIndex: "var(--z-lightbox)", background: "color-mix(in oklab, var(--color-espresso) 96%, transparent)" }}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
+      {/* The scrim is espresso, so this chrome uses the on-dark ink
+          ramp. Inheriting the paper tokens here renders it invisible. */}
       <div className="gutter flex items-center justify-between py-5">
-        <p className="label">
+        <p className="label" style={{ color: "var(--color-on-dark-2)" }}>
           {String(index + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}
         </p>
-        <button type="button" onClick={onClose} className="label" style={{ color: "var(--color-ink)" }}>
+        <button type="button" onClick={onClose} className="label" style={{ color: "var(--color-on-dark)" }}>
           Close
         </button>
       </div>
@@ -106,20 +108,20 @@ export default function Lightbox({
 
       <div className="gutter flex items-center justify-between gap-6 py-5">
         <div className="min-w-0">
-          <p className="truncate text-sm" style={{ color: "var(--color-ink-2)" }}>
+          <p className="truncate text-sm" style={{ color: "var(--color-on-dark)" }}>
             {photo.caption}
           </p>
           {photo.credit && (
-            <p className="truncate text-xs" style={{ color: "var(--color-ink-3)" }}>
+            <p className="truncate text-xs" style={{ color: "var(--color-on-dark-2)" }}>
               {photo.credit}
             </p>
           )}
         </div>
         <div className="flex shrink-0 gap-6">
-          <button type="button" onClick={() => step(-1)} className="label" style={{ color: "var(--color-ink)" }}>
+          <button type="button" onClick={() => step(-1)} className="label" style={{ color: "var(--color-on-dark)" }}>
             ← Prev
           </button>
-          <button type="button" onClick={() => step(1)} className="label" style={{ color: "var(--color-ink)" }}>
+          <button type="button" onClick={() => step(1)} className="label" style={{ color: "var(--color-on-dark)" }}>
             Next →
           </button>
         </div>

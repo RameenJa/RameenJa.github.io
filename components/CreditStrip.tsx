@@ -25,7 +25,7 @@ export default function CreditStrip({ credits }: { credits: Credit[] }) {
               className="grid grid-cols-[2.5rem_1fr] items-baseline gap-x-5 py-6 transition-colors duration-300 sm:grid-cols-[2.5rem_1fr_9rem]"
               style={{
                 borderBottom: "1px solid var(--color-line)",
-                backgroundColor: active === i ? "var(--color-surface)" : "transparent",
+                backgroundColor: active === i ? "var(--color-sand)" : "transparent",
                 paddingInline: active === i ? "1rem" : "0",
                 marginInline: active === i ? "-1rem" : "0",
               }}
@@ -60,7 +60,7 @@ export default function CreditStrip({ credits }: { credits: Credit[] }) {
                 >
                   {c.year}
                 </span>
-                <span className="label" style={{ color: "var(--color-key)" }}>
+                <span className="label" style={{ color: "var(--color-accent-ink)" }}>
                   {c.kind}
                 </span>
               </div>
@@ -74,7 +74,7 @@ export default function CreditStrip({ credits }: { credits: Credit[] }) {
         <div className="sticky top-28">
           <div
             className="relative overflow-hidden"
-            style={{ aspectRatio: "3 / 4", background: "var(--color-surface)" }}
+            style={{ aspectRatio: "3 / 4", background: "var(--color-sand)" }}
           >
             {shown?.still ? (
               <Image

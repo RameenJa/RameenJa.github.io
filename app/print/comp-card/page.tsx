@@ -22,10 +22,10 @@ export default function PrintCompCard() {
     <>
       <style>{`
         @page { size:A5; margin:0; }
-        .card { width:148mm; height:210mm; background:#0b0b0b; color:#fff; overflow:hidden; position:relative; page-break-after:always; }
+        .card { width:148mm; height:210mm; background:#faf4ea; color:#22201d; overflow:hidden; position:relative; page-break-after:always; }
         .card:last-child { page-break-after:auto; }
         .card .name { font-family: var(--font-bodoni), Georgia, serif; font-size:30pt; line-height:.95; letter-spacing:-.02em; }
-        .card .meta { font-size:7pt; letter-spacing:.16em; text-transform:uppercase; color:#c9c9c9; }
+        .card .meta { font-size:7pt; letter-spacing:.16em; text-transform:uppercase; color:#6b6357; }
         /* Flex column with min-height:0 on the image grid. The grid takes
            whatever is left after the stats block and can never push past
            the page edge, however many stats are listed. */
@@ -34,7 +34,7 @@ export default function PrintCompCard() {
         .grid2 img { width:100%; height:100%; object-fit:cover; display:block; min-height:0; }
         .foot { flex:0 0 auto; padding-top:5mm; }
         .stats { display:grid; grid-template-columns:1fr 1fr; gap:0 8mm; font-size:8pt; }
-        .stats div { display:flex; justify-content:space-between; gap:3mm; padding:1.2mm 0; border-bottom:.4pt solid #333; }
+        .stats div { display:flex; justify-content:space-between; gap:3mm; padding:1.2mm 0; border-bottom:.4pt solid #ddd3c4; }
       `}</style>
 
       {/* Front */}
@@ -49,7 +49,7 @@ export default function PrintCompCard() {
           style={{
             position: "absolute",
             inset: 0,
-            background: "linear-gradient(to top, #0b0b0b 4%, rgba(11,11,11,.5) 28%, transparent 55%)",
+            background: "linear-gradient(to top, #faf4ea 6%, rgba(250,244,234,.72) 26%, transparent 52%)",
           }}
         />
         <div style={{ position: "absolute", left: "10mm", right: "10mm", bottom: "10mm" }}>
@@ -74,7 +74,7 @@ export default function PrintCompCard() {
             <div className="stats">
               {stats.map((s) => (
                 <div key={s.label}>
-                  <span style={{ color: "#a9a9a9" }}>{s.label}</span>
+                  <span style={{ color: "#6b6357" }}>{s.label}</span>
                   <span>{s.value}</span>
                 </div>
               ))}

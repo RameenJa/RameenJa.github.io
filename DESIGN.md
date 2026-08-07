@@ -2,94 +2,96 @@
 
 ## Theme
 
-**Name:** Key Light
+**Name:** Print Room
 
-**Scene:** A screening room. The walls are matte black and unlit; the only light in the room comes off the print. Cool violet spill from the projector head, one warm practical lamp by the door.
+**Scene:** A photographer's print room on a bright afternoon. Warm paper stock on a big table, prints laid out in rows, espresso ink, and one saturated persimmon that catches the eye every time it appears.
 
-That scene forces the decisions. The surface is near-black at zero chroma so nothing on the page glows except a photograph. Warmth is not in the background; it comes from one amber practical used four or five times on the whole site. The cool violet is the key light and carries every interactive state.
+**Mode:** Light, warm, committed. There is one theme.
 
-**Mode:** Dark, committed. Not "dark mode" with a light counterpart. There is one theme.
+**History worth keeping.** The first build was the inverse: a near-black "screening room" with a violet key light. It was coherent and it was wrong. Rameen's read was exact — it looked like a music app and it felt depressing. A portfolio has to feel like somewhere you want to spend time, and for an actor and model that means warm and welcoming, not moody. The dark theme is gone. Don't reintroduce it.
 
-**Color strategy:** Restrained. Near-black surface, off-white ink, one accent at under 10% of surface area. On an image-led brief the photographs already supply all the color; a Committed or Drenched palette would fight them.
+**Color strategy:** Committed. Paper carries the page, espresso and persimmon carry the brand, and the photographs supply the rest. The failure mode of a warm-light palette is one endless flat field of cream, so the page is explicitly **banded**: paper → sand → paper → espresso → paper. Rhythm is what stops light from reading as bland.
 
-**Aesthetic lane:** Film-print monochrome (A24 / MUBI title-card lineage). Deliberately *not* the editorial-typographic lane — no ruled three-column metadata, no italic display serif over an empty page, no tracked-caps eyebrow above each section. This page is drenched in imagery, which is the opposite of that lane's fingerprint.
+**Aesthetic lane:** Warm editorial print, not magazine-typographic. The page is drenched in photographs, which is the opposite of that lane's text-only fingerprint.
 
 ## Color
 
-All values OKLCH. Defined in `app/globals.css` under `@theme`.
+All values OKLCH, defined in `app/globals.css` under `@theme`.
 
 | Token | Value | Role |
 |---|---|---|
-| `--color-bg` | `oklch(0.13 0 0)` | Body. Near-black, **chroma exactly 0** — no hidden warmth. |
-| `--color-bg-deep` | `oklch(0.09 0 0)` | Letterbox bars, lightbox scrim, footer well. |
-| `--color-surface` | `oklch(0.19 0.006 285)` | Raised panels, table row hover. Violet whisper only. |
-| `--color-line` | `oklch(0.30 0.008 285)` | Hairlines, table rules, input borders. |
-| `--color-ink` | `oklch(0.97 0 0)` | Headings, primary text. **17.8:1** on bg. |
-| `--color-ink-2` | `oklch(0.78 0.005 285)` | Body copy. **7.9:1** on bg. |
-| `--color-ink-3` | `oklch(0.66 0.006 285)` | Labels, captions, table meta. **4.9:1** on bg — passes AA for body size. |
-| `--color-key` | `oklch(0.72 0.15 288)` | The key light. Links, focus rings, cursor ring, active nav, filter pills. **6.4:1** on bg. |
-| `--color-practical` | `oklch(0.81 0.13 62)` | The warm practical. Reserved for "currently booked" / availability status and the résumé download. Used sparingly, by design. |
+| `--color-bg` | `oklch(0.966 0.011 74)` | Paper. The default surface. |
+| `--color-sand` | `oklch(0.928 0.019 72)` | Banded sections, image placeholders. |
+| `--color-espresso` | `oklch(0.235 0.021 48)` | Drenched bands, footer, lightbox scrim. |
+| `--color-line` | `oklch(0.855 0.016 70)` | Hairlines, table rules, pill borders. |
+| `--color-ink` | `oklch(0.255 0.022 48)` | Headings, primary text. **13.9:1** on paper. |
+| `--color-ink-2` | `oklch(0.435 0.021 48)` | Body copy. **7.2:1**. |
+| `--color-ink-3` | `oklch(0.5 0.02 48)` | Labels, captions. **5.3:1** — the quietest thing in the system, and it still clears AA. |
+| `--color-on-dark` | `oklch(0.962 0.01 74)` | Text on espresso. |
+| `--color-on-dark-2` | `oklch(0.8 0.014 70)` | Secondary text on espresso. |
+| `--color-accent` | `oklch(0.575 0.168 38)` | Persimmon. Rules, dots, borders, large type. |
+| `--color-accent-ink` | `oklch(0.485 0.155 38)` | Persimmon at body size on paper. |
+| `--color-accent-strong` | `oklch(0.515 0.168 38)` | **Filled buttons only.** Paper on `--color-accent` measures 4.26:1, just under the floor for 13px caps. This clears it. Use it for any filled persimmon surface carrying text. |
+| `--color-accent-soft` | `oklch(0.9 0.045 45)` | The availability chip and other tints. |
 
-Contrast floor: no text below 4.5:1. `--color-ink-3` is the lowest and clears it; nothing quieter exists in the system.
+Contrast floor: nothing below 4.5:1. Verified two ways — computed styles resolved through a canvas to sRGB (`lab()` values make a regex over the numbers meaningless), and rendered-pixel sampling for text sitting over photography. The pixel check is polarity-agnostic: it takes the backdrop as the median and the glyphs as whichever extreme sits furthest from it. A check that assumes light-on-dark reports every light theme as a 1:1 failure.
 
 ## Typography
 
 Two families on a real contrast axis: a Didone against a neo-grotesque.
 
-- **Display — Bodoni Moda** (variable, optical-size axis). The film title card and the fashion masthead in one face. Used for the name, section titles, and pull quotes only; its hairlines are too fragile below ~28px.
-- **Text — Archivo** (variable, weight axis). Newsprint grotesque. Body copy, navigation, labels, credits tables, forms, buttons.
+- **Display — Bodoni Moda** (variable, optical-size axis). The fashion masthead. Name, section titles, credit titles, the client wall, the email sign-off. Its hairlines are fragile below ~28px, so it never sets body copy.
+- **Text — Archivo** (variable). Newsprint grotesque. Body, navigation, labels, credits tables, forms.
 
-Neither family is a reflex pick — Playfair, Cormorant, Fraunces, Instrument Serif, Inter, DM Sans and Space Grotesk were all rejected as training-data defaults.
+Neither is a reflex pick — Playfair, Cormorant, Fraunces, Instrument Serif, Inter, DM Sans and Space Grotesk were all rejected as training-data defaults.
 
-**Scale** — fluid `clamp()`, ratio ≈1.3:
-
-| Step | Size |
-|---|---|
-| `--text-display` | `clamp(3.5rem, 11vw, 6rem)` — ceiling held at 96px |
-| `--text-h1` | `clamp(2.5rem, 6vw, 4rem)` |
-| `--text-h2` | `clamp(1.75rem, 3.5vw, 2.75rem)` |
-| `--text-h3` | `clamp(1.25rem, 2vw, 1.5rem)` |
-| body | `1.0625rem` / `1.7` |
-| label | `0.75rem`, `0.14em` tracking, caps |
-
-Display letter-spacing floor `-0.03em` (never tighter than -0.04em). Light-on-dark gets +0.08 line-height over the light-mode equivalent. `text-wrap: balance` on h1–h3, `pretty` on prose. Measure capped at 68ch.
+**Scale** — fluid `clamp()`, ratio ≈1.3. Display ceiling `5.75rem` (92px), under the 96px shouting line. Letter-spacing floor `-0.025em`. `text-wrap: balance` on h1–h3, `pretty` on prose, measure capped at 68ch.
 
 ## Layout
 
-- Page gutter: `clamp(1.25rem, 5vw, 5rem)`.
-- Section rhythm is deliberately uneven — `clamp(6rem, 12vw, 11rem)` between narrative sections, tightening to `3rem` inside a group. Uniform vertical rhythm is the template tell.
-- Galleries: CSS columns masonry for the editorial book (`columns: 1 / 2 / 3` by breakpoint) so frames keep their native aspect ratio; `repeat(auto-fit, minmax(min(280px,100%), 1fr))` grid for headshots where uniformity is the point.
-- The hero and the film strip are full-bleed. Everything else sits in a max-width column.
-- Z-index is a named scale in `globals.css`: `--z-sticky: 100`, `--z-scrim: 200`, `--z-lightbox: 300`, `--z-cursor: 400`. No bare 9999.
+- Page gutter `clamp(1.25rem, 5vw, 5rem)`; section rhythm `clamp(5rem, 10vw, 9rem)`, deliberately uneven.
+- **The hero is a magazine cover, not a photo with text on it.** Name on paper at the left, the photograph in a tall frame at the right bleeding off the page edge. No scrim is needed to make type legible, so the first screen is bright.
+- Galleries: CSS columns masonry for the book (native aspect ratios, real rhythm), `repeat(auto-fit, minmax(min(280px,100%), 1fr))` for headshots where uniformity is the point.
+- Z-index is a named scale: `--z-sticky: 100`, `--z-scrim: 200`, `--z-lightbox: 300`, `--z-cursor: 400`.
+
+### Breakpoints, and what broke at each
+
+- **Nav switches to the Menu button at `lg` (1024px), not `md`.** At iPad-portrait width the full nav wrapped "Rameen Jafri" and "Film & Campaigns" onto two lines each.
+- **The stacked hero frame uses a fixed `h-[52svh]`, not `aspect-ratio` + `max-height`.** The latter shrinks the *width* to preserve the ratio, which left half an iPad screen empty. A fixed height lets the frame fill the width and crop.
+- **No `justify-self` on the hero frame's grid item.** It collapses the box to shrink-to-fit, and the `w-full` frame inside then measures zero. The bleed comes from a negative right margin.
+
+Verified at 1440, 1180, 1024×768, 834×1112, 390×844 and 375×667.
 
 ## Motion
 
-Library: `motion` (Framer Motion) for orchestration, `lenis` for smooth scroll.
+`motion` (Framer Motion) for the cursor spring, `lenis` for smooth scroll, CSS for everything else.
 
-- **Arrival (once, on the home page):** the name reveals from behind a clip-path mask while the hero frame settles from `scale(1.06)`. One orchestrated moment, then silence.
-- **Easing:** ease-out-expo `cubic-bezier(0.16, 1, 0.3, 1)`. No bounce, no elastic, no spring overshoot on anything the user reads.
-- **Reveals fit what they reveal.** Photographs wipe up from a clip-path, as a print dropping into a tray. Credit rows stagger at 40ms. Body copy does not animate at all. There is no single fade-on-scroll applied uniformly.
-- **Content is visible by default.** Reveal styles are applied by an `IntersectionObserver` on top of an already-painted default, so a headless render or a background tab never ships a blank section.
-- **Reduced motion:** Lenis off, all reveals become instant, hero settles without scaling, the trailing cursor unmounts and the system cursor returns. Handled in one `useReducedMotion` hook plus a global `@media` block.
+- **Scroll reveals** are IntersectionObserver-driven, not `animation-timeline`. Scroll-driven CSS animations don't ship in iOS Safari until 26, and iPhone and iPad are primary targets here. The hero parallax uses `scroll()` as a progressive enhancement that degrades to a static frame.
+- **Easing:** ease-out-expo `cubic-bezier(0.16, 1, 0.3, 1)`. No bounce, no elastic.
+- **Reveals fit what they reveal.** Photographs wipe up from a clip-path. Credit rows and client names stagger at 45–60ms. Body copy does not animate.
+- **Content is visible by default.** Hiding requires JS to add `data-reveal="pending"`, and `Reveal` runs a failsafe timer that clears it unconditionally after 2.5s. A stalled observer, a background tab, or a paused compositor costs the animation and never the content. `animation-fill-mode: both` is banned here for the same reason: it holds the from-state during the delay, which is the stranding bug wearing a different hat.
+- **Reduced motion:** Lenis off, reveals instant, the trailing cursor unmounts and the system cursor returns.
 
 ## Signature elements
 
-**The cursor (key light).** A 6px dot tracking the pointer exactly, and a 34px ring lagging behind it on a spring (stiffness 220, damping 26). Over an image the ring scales ×3.4 and fills with the label `VIEW`; over video, `PLAY`; over a link it goes magnetic, pulled toward the element's center. Pointer-events none, `z-index: var(--z-cursor)`, unmounted entirely on coarse pointers and under reduced motion.
+**The cursor.** A 7px persimmon dot tracking the pointer exactly, and a ring lagging behind it on a spring (stiffness 220, damping 26). Over an image the ring scales ×3.4 and fills with `VIEW`; over video, `PLAY`; over a link it goes magnetic. Unmounted entirely on coarse pointers, so it never appears on iPhone or iPad.
 
-Both marks are white with a 1px dark halo and a soft shadow, which keeps them legible over a blown-out highlight and over the near-black page. They are two bare `position: fixed` siblings, deliberately **not** wrapped in a `fixed inset-0` container.
+`mix-blend-mode: difference` is the obvious way to stay legible over both a photograph and the page, and it was built and tested here. It pulls the page into a single blending group in this compositing path and renders the entire backdrop black — on a full-viewport wrapper and on the 6px marks alike, verified with and without a forced repaint. The pale halo gets the same result and composites normally. Do not reintroduce the blend mode.
 
-`mix-blend-mode: difference` is the obvious way to get that legibility for free, and it was built and tested here. It pulls the page into a single blending group in this compositing path and renders the entire backdrop black, on a full-viewport wrapper and on the 6px marks alike. Verified twice, with and without a forced repaint. The halo gets the same result and composites normally. Do not reintroduce the blend mode.
+**Paper tooth.** A tiled SVG `feTurbulence` at 5% opacity, `mix-blend-mode: multiply`, fixed and non-scrolling.
 
-**Film grain.** A tiled SVG `feTurbulence` at 3.5% opacity over the whole page, plus a soft radial vignette. Fixed, non-scrolling, `pointer-events: none`. It is what makes a flat dark page read as a print rather than a dark UI.
+Static, not animated. The first build shifted the tile on an infinite 0.8s loop over a layer inset by -50% (four times the viewport) with `will-change: transform` set permanently. A full-screen composited layer repainting forever is the wrong trade on a page that has to load fast on a casting director's laptop, and it broke compositing outright: everything behind it rendered black until the animation was stopped. Keep it still.
 
-Static, not animated. The first build shifted the tile on an infinite 0.8s loop over a layer inset by -50% (four times the viewport) with `will-change: transform` set permanently. A full-screen composited layer repainting forever is the wrong trade on a page that has to load fast on a casting director's laptop, and here it broke compositing outright: everything behind it rendered black until the animation was stopped. A still grain reads identically. Keep it still.
+The dark theme's radial vignette is gone. On paper it only ever looked like a dirty lens.
 
-**The strip.** The film-and-campaigns credits render as a sprocketed strip: a hairline rule per row, frame number in Archivo tabular figures, title in Bodoni, role and year in `--color-ink-3`. Hovering lifts the row to `--color-surface` and reveals the still.
+**The bands.** `.band-sand` and `.band-dark` are the rhythm. Two or three per page, never as a default surface. `.band-dark` remaps heading and label colours to the on-dark ramp, so anything nested inside it inherits correctly.
+
+**The strip.** Film and campaign credits render as a sprocketed strip: frame number, title in Bodoni, role and house in quiet ink, kind in persimmon. Hovering lifts the row and swaps the still in the sticky frame beside it. That frame defaults to the first credit with a still rather than an empty "hover me" prompt.
 
 ## Components
 
-`CustomCursor` · `Grain` · `SiteNav` (5 links + persistent Contact button) · `Hero` · `StatBlock` · `Masonry` · `Lightbox` (keyboard-trapped) · `FilterBar` · `CreditStrip` · `LogoWall` · `VideoFrame` (2.39:1 letterbox, poster, muted, controls) · `Reveal` · `MagneticLink` · `SiteFooter`.
+`CustomCursor` · `Grain` · `SiteNav` (5 links + a persistent filled Contact button) · `Hero` · `StatBlock` · `Gallery` + `Lightbox` (keyboard-trapped) · `PortfolioBrowser` · `CreditStrip` · `VideoFrame` (2.39:1, poster, muted, `playsInline`) · `Reveal` · `MagneticLink` · `PageHeader` · `SiteFooter`.
 
 ## Content
 
-All copy, credits, stats and asset manifests live in `content/site.ts`. Components read from it and never hardcode strings. Swapping the placeholder photography for Rameen's real work is an edit to that one file plus dropping files into `public/`.
+All copy, credits, stats and asset manifests live in `content/site.ts`. The print routes under `app/print/` read the same object, so the résumé PDF and comp card can never drift from the website.

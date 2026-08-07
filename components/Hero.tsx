@@ -2,96 +2,109 @@ import Image from "next/image";
 import { person } from "@/content/site";
 
 /**
- * The one orchestrated moment on the site. The frame settles from a slight
- * over-scale while the name lifts out from behind a clip mask, then the
- * whole frame parallaxes and deepens as it leaves.
+ * A magazine cover, not a photo with text on top.
  *
- * Deliberately zero JavaScript. Two rules are doing the work:
+ * The earlier build put the name over a full-bleed photograph, which needs a
+ * heavy scrim to stay legible and turns the whole first screen dark. Here the
+ * photograph takes a tall offset frame on the right and the name sits on
+ * paper, crossing over its edge. The palette is visible immediately and
+ * nothing has to be dimmed to make type readable.
+ *
+ * Deliberately zero JavaScript. Two rules do the work:
  *
  *  1. The natural state of every element here IS its final state. The
  *     entrance is a keyframe that plays it in, so a paused rAF (hidden tab,
  *     headless render, busy main thread) can only ever cost the animation,
  *     never the content.
- *  2. Parallax runs on the scroll timeline, not on a rAF loop. A JS-driven
- *     transform means `will-change: transform` and a promoted compositing
- *     layer, which is the fragile path. Nothing here needs repainting.
+ *  2. Parallax runs on the scroll timeline, not a rAF loop. A JS-driven
+ *     transform means `will-change` and a promoted layer, which is fragile.
  */
 export default function Hero() {
   return (
-    <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden">
-      {/* Normal positive stacking, no negative z-index. `body` paints a
-          background, so a -z-10 layer would render behind it. */}
-      <div className="hero-parallax absolute inset-0 z-0">
-        <div
-          className="relative h-[112%] w-full"
-          style={{ animation: "hero-settle 1.6s var(--ease-out-expo) both" }}
-        >
-          <Image
-            src="/photos/hero.jpg"
-            alt="Rameen Jafri, close portrait against a red ground, eyes to camera over a black collar"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[50%_46%]"
-          />
-        </div>
+    <section className="relative overflow-hidden pt-24 pb-14 sm:pt-28 lg:pt-32 lg:pb-20">
+      <div className="gutter">
+        {/* items-center, not items-end: the type block is much shorter than
+            the frame, and bottom-aligning it leaves a dead quarter-screen
+            above the name. */}
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-0">
+          {/* Type column. Sits above the photograph where they overlap. */}
+          <div className="relative z-10 order-2 lg:order-1 lg:col-span-7">
+            <div style={{ overflow: "hidden", paddingBottom: "0.12em" }}>
+              <h1
+                className="display"
+                style={{
+                  fontSize: "var(--text-display)",
+                  animation: "hero-rise 1.15s var(--ease-out-expo) 0.15s both",
+                }}
+              >
+                {person.name}
+              </h1>
+            </div>
 
-        {/* Bottom scrim. Opaque at the base so the name always clears 4.5:1,
-            fully clear by 72% so the face is never dimmed. */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to top, var(--color-bg) 0%, color-mix(in oklab, var(--color-bg) 86%, transparent) 20%, color-mix(in oklab, var(--color-bg) 34%, transparent) 46%, transparent 72%)",
-          }}
-        />
-        {/* Deepens as the hero leaves, so the section below arrives out of black. */}
-        <div
-          className="hero-exit absolute inset-0"
-          style={{ opacity: 0, background: "var(--color-bg)" }}
-        />
-      </div>
+            <div
+              className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3"
+              style={{ animation: "hero-fade 0.9s var(--ease-out-expo) 0.55s both" }}
+            >
+              <p className="label" style={{ color: "var(--color-ink)" }}>
+                {person.roles.join(" · ")}
+              </p>
+              <span aria-hidden style={{ width: 28, height: 1, background: "var(--color-line-strong)" }} />
+              <p className="label">{person.location}</p>
+              {person.availability && (
+                <p
+                  className="label inline-flex items-center gap-2 rounded-full px-3 py-1.5"
+                  style={{
+                    color: "var(--color-accent-ink)",
+                    background: "var(--color-accent-soft)",
+                  }}
+                >
+                  <span
+                    aria-hidden
+                    className="inline-block h-1.5 w-1.5 rounded-full"
+                    style={{ background: "var(--color-accent)" }}
+                  />
+                  {person.availability}
+                </p>
+              )}
+            </div>
 
-      <div className="gutter relative z-10 pb-16 sm:pb-24">
-        {/* clip mask: the name lifts out from behind a hard edge */}
-        <div style={{ overflow: "hidden", paddingBottom: "0.12em" }}>
-          <h1
-            className="display"
-            style={{
-              fontSize: "var(--text-display)",
-              animation: "hero-rise 1.15s var(--ease-out-expo) 0.15s both",
-            }}
-          >
-            {person.name}
-          </h1>
-        </div>
-
-        <div
-          className="mt-6 flex flex-wrap items-baseline gap-x-8 gap-y-3"
-          style={{ animation: "hero-fade 0.9s var(--ease-out-expo) 0.6s both" }}
-        >
-          <p className="label" style={{ color: "var(--color-ink-2)" }}>
-            {person.roles.join(" · ")}
-          </p>
-          <p className="label">{person.location}</p>
-          {person.availability && (
-            <p className="label inline-flex items-center gap-2" style={{ color: "var(--color-practical)" }}>
-              <span
-                aria-hidden
-                className="inline-block h-1.5 w-1.5 rounded-full"
-                style={{ background: "var(--color-practical)" }}
-              />
-              {person.availability}
+            <p
+              className="measure mt-7 text-[1.125rem] lg:pr-20"
+              style={{ color: "var(--color-ink-2)", animation: "hero-fade 1s var(--ease-out-expo) 0.75s both" }}
+            >
+              {person.strapline}
             </p>
-          )}
-        </div>
+          </div>
 
-        <p
-          className="measure mt-7 text-[1.0625rem]"
-          style={{ color: "var(--color-ink-2)", animation: "hero-fade 1s var(--ease-out-expo) 0.8s both" }}
-        >
-          {person.strapline}
-        </p>
+          {/* The frame. Pulled right and up so the name crosses its edge. */}
+          <div
+            /* No `justify-self`: on a grid item it collapses the box to
+               shrink-to-fit, and the `w-full` frame inside then measures
+               zero. The negative right margin is what bleeds it off the
+               page edge. */
+            className="order-1 lg:order-2 lg:col-span-5 lg:-mr-[var(--gutter)] lg:-ml-24"
+            style={{ animation: "hero-wipe 1.2s var(--ease-out-expo) both" }}
+          >
+            <div
+              /* Stacked: a fixed height so the frame fills the width and
+                 crops. `aspect-ratio` plus `max-height` would shrink the
+                 width instead and leave half the screen empty on an iPad.
+                 Side by side: back to a ratio, capped by viewport height. */
+              className="hero-parallax relative w-full overflow-hidden h-[52svh] lg:h-auto lg:aspect-[4/5] lg:max-h-[70svh]"
+              style={{ background: "var(--color-sand)" }}
+            >
+              <Image
+                src="/photos/hero.jpg"
+                alt="Rameen Jafri, close portrait against a red ground, eyes to camera over a black collar"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                className="object-cover object-[50%_38%]"
+                style={{ animation: "hero-settle 1.6s var(--ease-out-expo) both" }}
+              />
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

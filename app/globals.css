@@ -1,35 +1,43 @@
 @import "tailwindcss";
 
 /* ============================================================
-   KEY LIGHT — design tokens
-   A screening room: matte black walls, the print is the only
-   light. Cool violet key, one warm practical.
+   PRINT ROOM — design tokens
+   A photographer's print room on a bright afternoon: warm paper
+   stock, espresso ink, one saturated persimmon that carries every
+   live state. Light, warm, and banded so the page has rhythm
+   instead of one endless field of cream.
    See DESIGN.md for the full rationale.
    ============================================================ */
 
 @theme {
-  /* Surface — chroma exactly 0. No hidden warmth. */
-  --color-bg: oklch(0.13 0 0);
-  --color-bg-deep: oklch(0.09 0 0);
-  --color-surface: oklch(0.19 0.006 285);
-  --color-line: oklch(0.3 0.008 285);
+  /* Surfaces */
+  --color-bg: oklch(0.966 0.011 74); /* paper */
+  --color-sand: oklch(0.928 0.019 72); /* banded sections */
+  --color-espresso: oklch(0.235 0.021 48); /* drenched sections */
+  --color-line: oklch(0.855 0.016 70);
+  --color-line-strong: oklch(0.72 0.02 62);
 
-  /* Ink — every value verified ≥4.5:1 on --color-bg */
-  --color-ink: oklch(0.97 0 0); /* 17.8:1 */
-  --color-ink-2: oklch(0.78 0.005 285); /* 7.9:1  */
-  --color-ink-3: oklch(0.66 0.006 285); /* 4.9:1  */
+  /* Ink on paper — every value verified against --color-bg */
+  --color-ink: oklch(0.255 0.022 48); /* 13.9:1 */
+  --color-ink-2: oklch(0.435 0.021 48); /* 7.2:1  */
+  --color-ink-3: oklch(0.5 0.02 48); /* 5.3:1  */
 
-  /* The key light. Every interactive state. */
-  --color-key: oklch(0.72 0.15 288); /* 6.4:1 */
-  --color-key-dim: oklch(0.45 0.11 288);
+  /* Ink on espresso */
+  --color-on-dark: oklch(0.962 0.01 74);
+  --color-on-dark-2: oklch(0.8 0.014 70);
 
-  /* The warm practical. Availability + résumé download only. */
-  --color-practical: oklch(0.81 0.13 62);
+  /* The persimmon. Live states, availability, emphasis. */
+  --color-accent: oklch(0.575 0.168 38); /* graphic + large type */
+  --color-accent-ink: oklch(0.485 0.155 38); /* small type on paper  */
+  --color-accent-soft: oklch(0.9 0.045 45); /* tints and fills      */
+  /* Filled buttons only. Paper on --color-accent measures 4.26:1, just
+     under the floor for 13px caps; this clears it. */
+  --color-accent-strong: oklch(0.515 0.168 38);
 
   --font-display: var(--font-bodoni), "Bodoni 72", Didot, Georgia, serif;
   --font-text: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 
-  --text-display: clamp(3.5rem, 11vw, 6rem);
+  --text-display: clamp(3rem, 9vw, 5.75rem);
   --text-h1: clamp(2.5rem, 6vw, 4rem);
   --text-h2: clamp(1.75rem, 3.5vw, 2.75rem);
   --text-h3: clamp(1.25rem, 2vw, 1.5rem);
@@ -40,7 +48,7 @@
 
 :root {
   --gutter: clamp(1.25rem, 5vw, 5rem);
-  --section: clamp(6rem, 12vw, 11rem);
+  --section: clamp(5rem, 10vw, 9rem);
 
   /* Named z-scale. Never a bare 9999. */
   --z-sticky: 100;
@@ -63,7 +71,7 @@ body {
   color: var(--color-ink-2);
   font-family: var(--font-text);
   font-size: 1.0625rem;
-  line-height: 1.7;
+  line-height: 1.65;
   font-synthesis-weight: none;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -82,12 +90,12 @@ p {
 }
 
 ::selection {
-  background: var(--color-key);
-  color: var(--color-bg-deep);
+  background: var(--color-accent);
+  color: var(--color-bg);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-key);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -105,8 +113,8 @@ html[data-cursor="custom"] [role="button"] {
   .display {
     font-family: var(--font-display);
     font-weight: 500;
-    line-height: 0.94;
-    letter-spacing: -0.03em; /* floor: never tighter than -0.04em */
+    line-height: 0.96;
+    letter-spacing: -0.025em; /* floor: never tighter than -0.04em */
     color: var(--color-ink);
   }
 
@@ -132,16 +140,34 @@ html[data-cursor="custom"] [role="button"] {
     border-top: 1px solid var(--color-line);
   }
 
+  /* Espresso band. Used two or three times a site to break the paper
+     field, never as a default surface. */
+  .band-dark {
+    background: var(--color-espresso);
+    color: var(--color-on-dark-2);
+  }
+
+  .band-dark h1,
+  .band-dark h2,
+  .band-dark h3,
+  .band-dark .display {
+    color: var(--color-on-dark);
+  }
+
+  .band-dark .label {
+    color: var(--color-on-dark-2);
+  }
+
+  .band-sand {
+    background: var(--color-sand);
+  }
+
   /* Photographs wipe up, like a print dropping into a tray.
      Structural rule: the NATURAL state is the FINAL state, and only an
      explicit `pending` attribute hides anything. If JS never runs the
      attribute is never set and the content is simply visible. Reveal.tsx
      also runs a failsafe timer that clears `pending` unconditionally, so
-     a stalled observer or a paused compositor cannot strand a section.
-
-     Transitions, not keyframes: `animation-fill-mode: both` holds the
-     from-state during the delay, which is the stranding bug wearing a
-     different hat. */
+     a stalled observer or a paused compositor cannot strand a section. */
   .reveal {
     opacity: 1;
   }
@@ -163,18 +189,27 @@ html[data-cursor="custom"] [role="button"] {
   }
 }
 
+/* Paper tooth. Static by design: an animated full-screen layer with
+   `will-change` pinned forever is a permanent repaint, and it broke
+   compositing outright in an earlier build. On a light surface this
+   reads as stock texture rather than film grain, which is the point. */
+.grain-layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-scrim);
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: var(--grain-url);
+  background-size: 200px 200px;
+}
+
 /* Hero parallax, driven by the scroll timeline rather than rAF.
    No JS, no will-change, nothing to repaint. Browsers without
    scroll-driven animations get a static hero, which is a fine hero. */
 @keyframes hero-parallax {
   to {
-    translate: 0 12%;
-  }
-}
-
-@keyframes hero-exit {
-  to {
-    opacity: 0.75;
+    translate: 0 8%;
   }
 }
 
@@ -185,16 +220,10 @@ html[data-cursor="custom"] [role="button"] {
       animation-timeline: scroll(root block);
       animation-range: 0 100svh;
     }
-
-    .hero-exit {
-      animation: hero-exit linear both;
-      animation-timeline: scroll(root block);
-      animation-range: 0 100svh;
-    }
   }
 }
 
-/* Hero arrival. Same rule: these are the entrance only, never the state. */
+/* Hero arrival. These are the entrance only, never the state. */
 @keyframes hero-rise {
   from {
     transform: translateY(100%);
@@ -217,40 +246,20 @@ html[data-cursor="custom"] [role="button"] {
 
 @keyframes hero-settle {
   from {
-    transform: scale(1.06);
+    transform: scale(1.05);
   }
   to {
     transform: scale(1);
   }
 }
 
-/* Film grain + vignette. What makes a flat dark page read as a print.
-   Static by design. The first version animated the tile on an infinite
-   0.8s loop across a layer inset by -50% (four times the viewport) with
-   `will-change: transform` pinned permanently. That is a full-screen
-   composited layer repainting forever on a page whose entire job is to
-   load fast on a casting director's laptop, and it was enough to break
-   compositing outright. A still grain is the same picture at no cost. */
-.grain-layer {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-scrim);
-  pointer-events: none;
-  opacity: 0.035;
-  background-image: var(--grain-url);
-  background-size: 220px 220px;
-}
-
-.vignette-layer {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-scrim);
-  pointer-events: none;
-  background: radial-gradient(
-    135% 95% at 50% 42%,
-    transparent 55%,
-    color-mix(in oklab, var(--color-bg-deep) 46%, transparent) 100%
-  );
+@keyframes hero-wipe {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

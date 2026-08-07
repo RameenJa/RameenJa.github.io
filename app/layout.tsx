@@ -48,7 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[500] focus:rounded focus:bg-[var(--color-key)] focus:px-4 focus:py-2 focus:text-[var(--color-bg-deep)]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[500] focus:rounded focus:bg-[var(--color-accent-ink)] focus:px-4 focus:py-2 focus:text-[var(--color-espresso)]"
         >
           Skip to content
         </a>

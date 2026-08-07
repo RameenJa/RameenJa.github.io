@@ -12,7 +12,7 @@ export default function NotFound() {
         href="/"
         data-cursor-target="link"
         className="label mt-9 inline-block"
-        style={{ color: "var(--color-key)" }}
+        style={{ color: "var(--color-accent-ink)" }}
       >
         Back to the start →
       </Link>

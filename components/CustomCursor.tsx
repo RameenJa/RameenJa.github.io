@@ -13,11 +13,13 @@ const LABEL: Record<CursorState, string> = {
 };
 
 /**
- * The key light. A dot that tracks exactly and a ring that lags on a spring.
- * mix-blend-mode: difference keeps it visible over any photograph.
+ * A persimmon dot that tracks the pointer exactly and a ring that lags
+ * behind it on a spring. Over an image the ring fills and reads VIEW; over
+ * video, PLAY; over a link it goes magnetic.
  *
  * Unmounts entirely on coarse pointers and under prefers-reduced-motion,
- * where the system cursor is the correct answer.
+ * where the system cursor is the correct answer. That is what keeps it off
+ * iPhone and iPad rather than leaving a stuck dot on screen.
  */
 export default function CustomCursor() {
   const reduced = useReducedMotion();
@@ -81,23 +83,24 @@ export default function CustomCursor() {
   return (
     /* Two bare fixed elements, no full-viewport wrapper.
        `mix-blend-mode: difference` is the obvious way to stay legible over
-       both a blown-out highlight and the near-black page, and it was tried
-       here. It pulls the page into a single blending group in this
-       compositing path and renders the entire backdrop black, on the
-       wrapper and on the marks alike. A white mark with a 1px dark halo
-       reads on any backdrop and composites normally. Do not reintroduce it. */
+       both a photograph and the page, and it was tried here. It pulls the
+       page into a single blending group in this compositing path and renders
+       the entire backdrop black, on the wrapper and on the marks alike. An
+       espresso mark with a pale halo reads on paper and on a photograph
+       alike, and composites normally. Do not reintroduce the blend mode. */
     <>
       <motion.div
         aria-hidden
-        className="pointer-events-none fixed top-0 left-0 rounded-full bg-white"
+        className="pointer-events-none fixed top-0 left-0 rounded-full"
         style={{
           x,
           y,
-          width: 6,
-          height: 6,
-          marginLeft: -3,
-          marginTop: -3,
-          boxShadow: "0 0 0 1px rgba(0,0,0,0.4), 0 1px 3px rgba(0,0,0,0.35)",
+          width: 7,
+          height: 7,
+          marginLeft: -3.5,
+          marginTop: -3.5,
+          background: "var(--color-accent)",
+          boxShadow: "0 0 0 1.5px color-mix(in oklab, var(--color-bg) 85%, transparent)",
           zIndex: "var(--z-cursor)",
         }}
         animate={{ opacity: visible && !big ? 1 : 0 }}
@@ -113,9 +116,11 @@ export default function CustomCursor() {
           height: ringSize,
           marginLeft: -ringSize / 2,
           marginTop: -ringSize / 2,
-          border: "1px solid rgba(255,255,255,0.85)",
-          backgroundColor: big ? "rgba(255,255,255,0.94)" : "transparent",
-          boxShadow: big ? "0 8px 30px rgba(0,0,0,0.35)" : "0 0 0 1px rgba(0,0,0,0.28)",
+          border: big ? "none" : "1.5px solid var(--color-accent)",
+          backgroundColor: big ? "var(--color-accent-strong)" : "transparent",
+          boxShadow: big
+            ? "0 10px 34px color-mix(in oklab, var(--color-espresso) 30%, transparent)"
+            : "0 0 0 1.5px color-mix(in oklab, var(--color-bg) 60%, transparent)",
           zIndex: "var(--z-cursor)",
         }}
         animate={{ opacity: visible ? 1 : 0 }}
@@ -124,7 +129,12 @@ export default function CustomCursor() {
         {big && (
           <span
             className="label"
-            style={{ color: "#000", fontSize: 11, letterSpacing: "0.18em", lineHeight: 1 }}
+            style={{
+              color: "var(--color-bg)",
+              fontSize: 11,
+              letterSpacing: "0.18em",
+              lineHeight: 1,
+            }}
           >
             {LABEL[state]}
           </span>

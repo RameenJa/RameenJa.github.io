@@ -22,8 +22,11 @@ export default function Home() {
         </Reveal>
       </section>
 
-      {/* Facts before pictures. Six seconds to decide. */}
-      <section className="gutter" style={{ paddingBottom: "var(--section)" }}>
+      {/* Facts before pictures. Six seconds to decide.
+          Banded in sand so the page reads as sections rather than one
+          continuous field of paper. */}
+      <section className="band-sand">
+        <div className="gutter" style={{ paddingBlock: "var(--section)" }}>
         <Reveal>
           <StatBlock />
         </Reveal>
@@ -43,17 +46,18 @@ export default function Home() {
                 <span className="label" style={{ fontSize: "0.6875rem" }}>
                   {d.meta}
                 </span>
-                <span aria-hidden style={{ color: "var(--color-practical)" }}>
+                <span aria-hidden style={{ color: "var(--color-accent-ink)" }}>
                   ↓
                 </span>
               </a>
             ))}
           </div>
         </Reveal>
+        </div>
       </section>
 
       {/* Selected work: an asymmetric run of five frames, not a card grid. */}
-      <section style={{ paddingBottom: "var(--section)" }}>
+      <section style={{ paddingBlock: "var(--section)" }}>
         <div className="gutter mb-12 flex flex-wrap items-baseline justify-between gap-6">
           <h2 className="display text-[var(--text-h2)]">Selected work</h2>
           <MagneticLink
@@ -61,7 +65,7 @@ export default function Home() {
             className="label transition-colors duration-300"
             strength={0.3}
           >
-            <span style={{ color: "var(--color-key)" }}>See the full book →</span>
+            <span style={{ color: "var(--color-accent-ink)" }}>See the full book →</span>
           </MagneticLink>
         </div>
 
@@ -84,19 +88,20 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Credibility wall. Names set in the display face, no logo files needed. */}
-      <section
-        className="gutter"
-        style={{ paddingBlock: "clamp(4rem, 8vw, 6rem)", borderBlock: "1px solid var(--color-line)" }}
-      >
-        <p className="label mb-9">Worked with</p>
-        <ul className="flex flex-wrap items-baseline gap-x-10 gap-y-4">
-          {clientWall.map((c) => (
-            <li key={c} className="display text-[clamp(1.25rem,2.6vw,1.875rem)]" style={{ color: "var(--color-ink-2)" }}>
-              {c}
-            </li>
-          ))}
-        </ul>
+      {/* Credibility wall. The one espresso band in the body of the page:
+          it stops the paper field, and the names are the loudest proof
+          she has. Set in the display face, so no logo files are needed. */}
+      <section className="band-dark">
+        <div className="gutter" style={{ paddingBlock: "clamp(4.5rem, 9vw, 7rem)" }}>
+          <p className="label mb-9">Worked with</p>
+          <ul className="flex flex-wrap items-baseline gap-x-10 gap-y-5">
+            {clientWall.map((c, i) => (
+              <Reveal as="li" key={c} delay={i * 45}>
+                <span className="display text-[clamp(1.5rem,3.4vw,2.5rem)]">{c}</span>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
       </section>
 
       {/* Recent credits, abbreviated. The full list lives on /film. */}
@@ -104,7 +109,7 @@ export default function Home() {
         <div className="mb-12 flex flex-wrap items-baseline justify-between gap-6">
           <h2 className="display text-[var(--text-h2)]">Recent credits</h2>
           <MagneticLink href="/film" className="label" strength={0.3}>
-            <span style={{ color: "var(--color-key)" }}>All film &amp; campaigns →</span>
+            <span style={{ color: "var(--color-accent-ink)" }}>All film &amp; campaigns →</span>
           </MagneticLink>
         </div>
 
@@ -127,7 +132,7 @@ export default function Home() {
                     {c.role} · {c.house}
                   </p>
                 </div>
-                <span className="label order-2 text-right sm:order-none" style={{ color: "var(--color-key)" }}>
+                <span className="label order-2 text-right sm:order-none" style={{ color: "var(--color-accent-ink)" }}>
                   {c.kind}
                 </span>
               </div>
@@ -142,7 +147,7 @@ export default function Home() {
           <Reveal>
             <div className="grid grid-cols-2 gap-4">
               {headshots.slice(0, 4).map((h) => (
-                <div key={h.src} className="relative" style={{ aspectRatio: "3 / 4", background: "var(--color-surface)" }}>
+                <div key={h.src} className="relative" style={{ aspectRatio: "3 / 4", background: "var(--color-sand)" }}>
                   <Image src={h.src} alt={h.alt} fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover" />
                 </div>
               ))}
@@ -159,7 +164,7 @@ export default function Home() {
               href="/headshots"
               data-cursor-target="link"
               className="label mt-8 inline-block"
-              style={{ color: "var(--color-key)" }}
+              style={{ color: "var(--color-accent-ink)" }}
             >
               Open the headshots →
             </Link>
@@ -187,7 +192,7 @@ function Frame({
     <figure>
       <div
         className="group relative overflow-hidden"
-        style={{ aspectRatio: ratio, background: "var(--color-surface)" }}
+        style={{ aspectRatio: ratio, background: "var(--color-sand)" }}
         data-cursor-target="view"
       >
         <Image

@@ -42,18 +42,17 @@ export default function FilmPage() {
         <CreditStrip credits={credits} />
       </section>
 
-      <section
-        className="gutter"
-        style={{ paddingBlock: "clamp(4rem, 8vw, 6rem)", borderTop: "1px solid var(--color-line)" }}
-      >
-        <p className="label mb-9">Productions and brands</p>
-        <ul className="flex flex-wrap items-baseline gap-x-10 gap-y-4">
-          {clientWall.map((c) => (
-            <li key={c} className="display text-[clamp(1.25rem,2.6vw,1.875rem)]" style={{ color: "var(--color-ink-2)" }}>
-              {c}
-            </li>
-          ))}
-        </ul>
+      <section className="band-dark">
+        <div className="gutter" style={{ paddingBlock: "clamp(4.5rem, 9vw, 7rem)" }}>
+          <p className="label mb-9">Productions and brands</p>
+          <ul className="flex flex-wrap items-baseline gap-x-10 gap-y-5">
+            {clientWall.map((c, i) => (
+              <Reveal as="li" key={c} delay={i * 45}>
+                <span className="display text-[clamp(1.5rem,3.4vw,2.5rem)]">{c}</span>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
       </section>
     </>
   );
