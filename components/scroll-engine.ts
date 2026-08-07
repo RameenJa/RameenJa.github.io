@@ -88,6 +88,45 @@ function ensureObserver() {
   return observer;
 }
 
+/**
+ * Document-level progress: 0 at the top of the page, 1 at the bottom.
+ * Used by the reading indicator, which is the one thing that responds to
+ * every scroll on every page.
+ */
+const pageSubs = new Set<(p: number) => void>();
+let pageFrame = 0;
+
+function pageTick() {
+  pageFrame = 0;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const p = max > 0 ? window.scrollY / max : 0;
+  const clamped = p < 0 ? 0 : p > 1 ? 1 : p;
+  for (const fn of pageSubs) fn(clamped);
+}
+
+function schedulePage() {
+  if (pageFrame) return;
+  pageFrame = requestAnimationFrame(pageTick);
+}
+
+export function subscribePage(onFrame: (p: number) => void) {
+  pageSubs.add(onFrame);
+  if (pageSubs.size === 1) {
+    window.addEventListener("scroll", schedulePage, { passive: true });
+    window.addEventListener("resize", schedulePage, { passive: true });
+  }
+  schedulePage();
+  return () => {
+    pageSubs.delete(onFrame);
+    if (pageSubs.size === 0) {
+      window.removeEventListener("scroll", schedulePage);
+      window.removeEventListener("resize", schedulePage);
+      if (pageFrame) cancelAnimationFrame(pageFrame);
+      pageFrame = 0;
+    }
+  };
+}
+
 export function subscribe(el: HTMLElement, onFrame: (p: number) => void) {
   if (prefersReducedMotion()) return () => {};
 

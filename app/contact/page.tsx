@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import ParallaxFrame from "@/components/ParallaxFrame";
 import ContactForm from "@/components/ContactForm";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
@@ -27,15 +27,13 @@ export default function ContactPage() {
           </Reveal>
 
           <Reveal delay={120}>
-            <div className="relative mb-10" style={{ aspectRatio: "3 / 4", background: "var(--color-sand)" }}>
-              <Image
-                src={headshots[1].src}
-                alt={headshots[1].alt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 30vw"
-                className="object-cover"
-              />
-            </div>
+            <ParallaxFrame
+              src={headshots[1].src}
+              alt={headshots[1].alt}
+              ratio="3 / 4"
+              sizes="(max-width: 1024px) 100vw, 30vw"
+              className="mb-10"
+            />
 
             <p className="label mb-4">Direct</p>
             <a

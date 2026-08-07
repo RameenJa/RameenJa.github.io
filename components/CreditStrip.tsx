@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import ParallaxFrame from "./ParallaxFrame";
 import { useState } from "react";
 import { headshots, type Credit } from "@/content/site";
 
@@ -77,19 +77,13 @@ export default function CreditStrip({ credits }: { credits: Credit[] }) {
           {/* A credit without a still falls back to a portfolio frame,
               captioned as one. Labelling a portfolio photo "still from
               Freddie" would be a small lie on a page casting will check. */}
-          <div
-            className="relative overflow-hidden"
-            style={{ aspectRatio: "3 / 4", background: "var(--color-sand)" }}
-          >
-            <Image
-              key={shown?.still ?? fallbackImage.src}
-              src={shown?.still ?? fallbackImage.src}
-              alt={shown?.still ? `Still from ${shown.title}` : fallbackImage.alt}
-              fill
-              sizes="22rem"
-              className="object-cover"
-            />
-          </div>
+          <ParallaxFrame
+            key={shown?.still ?? fallbackImage.src}
+            src={shown?.still ?? fallbackImage.src}
+            alt={shown?.still ? `Still from ${shown.title}` : fallbackImage.alt}
+            ratio="3 / 4"
+            sizes="22rem"
+          />
           <p className="label mt-3">
             {shown?.still ? `${shown.title} · ${shown.year}` : "Portfolio"}
           </p>

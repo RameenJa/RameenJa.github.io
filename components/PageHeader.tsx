@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import ScrollDrift from "./ScrollDrift";
 
 export default function PageHeader({
   title,
@@ -12,7 +13,7 @@ export default function PageHeader({
   return (
     <header className="gutter pt-32 pb-14 sm:pt-40">
       <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
-        <div>
+        <ScrollDrift x={34}>
           <h1
             className="display text-[var(--text-h1)]"
             style={{ animation: "hero-fade 0.8s var(--ease-out-expo) both" }}
@@ -26,7 +27,7 @@ export default function PageHeader({
             className="mt-5 block"
             style={{ width: "3.5rem", height: 3, background: "var(--color-accent)" }}
           />
-        </div>
+        </ScrollDrift>
         {aside}
       </div>
       {lede && (

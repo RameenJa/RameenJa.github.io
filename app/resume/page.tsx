@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import ParallaxFrame from "@/components/ParallaxFrame";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
 import StatBlock from "@/components/StatBlock";
@@ -50,15 +50,7 @@ export default function ResumePage() {
             <StatBlock />
           </Reveal>
           <Reveal delay={100}>
-            <div className="relative" style={{ aspectRatio: "3 / 4", background: "var(--color-sand)" }}>
-              <Image
-                src={edinburgh.src}
-                alt={edinburgh.alt}
-                fill
-                sizes="18rem"
-                className="object-cover object-[50%_35%]"
-              />
-            </div>
+            <ParallaxFrame src={edinburgh.src} alt={edinburgh.alt} ratio="3 / 4" sizes="18rem" />
             <p className="label mt-3">Edinburgh, 2026</p>
           </Reveal>
         </div>
