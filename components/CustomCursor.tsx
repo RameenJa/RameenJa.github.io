@@ -99,7 +99,7 @@ export default function CustomCursor() {
   if (!enabled) return null;
 
   const big = state === "view" || state === "play";
-  const scale = big ? 1.45 : 1;
+  const scale = big ? 1.4 : 1;
   const lens = big ? 7.5 : 5.5; // the lens opens up over a photograph
   const bulbLit = firing;
 
@@ -113,15 +113,17 @@ export default function CustomCursor() {
           x: camX,
           y: camY,
           rotate: tilt,
-          marginLeft: -19,
-          marginTop: -15,
+          marginLeft: -15,
+          marginTop: -12,
           zIndex: "var(--z-cursor)",
           filter: "drop-shadow(0 2px 6px rgba(0,0,0,.28))",
         }}
         animate={{ opacity: visible ? 1 : 0, scale }}
         transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
       >
-        <svg width="38" height="30" viewBox="0 0 38 30" fill="none">
+        {/* Rendered at 30x24 against a 38x30 viewBox: about a fifth
+            smaller than it was, with the proportions untouched. */}
+        <svg width="30" height="24" viewBox="0 0 38 30" fill="none">
           {/* flash bulb, lights up on click */}
           <rect
             x="23"
