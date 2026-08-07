@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import Lightbox from "./Lightbox";
+import ParallaxFrame from "./ParallaxFrame";
 import Reveal from "./Reveal";
 import type { Photo } from "@/content/site";
 
@@ -28,22 +28,12 @@ export default function Gallery({
         className="group block w-full text-left"
         aria-label={`Open ${photo.caption ?? photo.alt} in full screen`}
       >
-        <div
-          className="relative overflow-hidden"
-          style={{
-            background: "var(--color-sand)",
-            aspectRatio: variant === "grid" ? "3 / 4" : `${photo.w} / ${photo.h}`,
-          }}
-        >
-          <Image
-            src={photo.src}
-            alt={photo.alt}
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover transition-transform duration-[900ms] group-hover:scale-[1.035]"
-            style={{ transitionTimingFunction: "var(--ease-out-expo)" }}
-          />
-        </div>
+        <ParallaxFrame
+          src={photo.src}
+          alt={photo.alt}
+          ratio={variant === "grid" ? "3 / 4" : `${photo.w} / ${photo.h}`}
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        />
 
         {/* No caption or category strip under the frames. "Edinburgh /
             Editorial" meant nothing to a visitor and interrupted the grid;

@@ -4,6 +4,7 @@ import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
 import ParallaxFrame from "@/components/ParallaxFrame";
 import ScrollShowcase from "@/components/ScrollShowcase";
+import ScrollDrift from "@/components/ScrollDrift";
 import Reveal from "@/components/Reveal";
 import StatBlock from "@/components/StatBlock";
 import ReelSlot from "@/components/ReelSlot";
@@ -16,8 +17,13 @@ export default function Home() {
 
   return (
     <>
-      <Hero />
-      <Marquee />
+      {/* Hero and marquee are one unit that fills the opening screen, so
+          the dark band sits flush on the fold. Left to themselves they came
+          up 37px short and left a strip of bare paper under the band. */}
+      <div className="flex min-h-[100svh] flex-col">
+        <Hero />
+        <Marquee />
+      </div>
 
       {/* The reel sits immediately under the fold. Casting leads with it. */}
       <section className="gutter" style={{ paddingBlock: "clamp(4rem, 8vw, 7rem)" }}>
@@ -63,7 +69,9 @@ export default function Home() {
       {/* Selected work: an asymmetric run of five frames, not a card grid. */}
       <section style={{ paddingBlock: "var(--section)" }}>
         <div className="gutter mb-12 flex flex-wrap items-baseline justify-between gap-6">
-          <h2 className="display text-[var(--text-h2)]">Selected work</h2>
+          <ScrollDrift x={40}>
+            <h2 className="display text-[var(--text-h2)]">Selected work</h2>
+          </ScrollDrift>
           <MagneticLink
             href="/portfolio"
             className="label transition-colors duration-300"
@@ -108,20 +116,24 @@ export default function Home() {
       <section className="band-dark">
         <div className="gutter" style={{ paddingBlock: "clamp(4.5rem, 9vw, 7rem)" }}>
           <p className="label mb-9">Worked with</p>
-          <ul className="flex flex-wrap items-baseline gap-x-10 gap-y-5">
-            {clientWall.map((c, i) => (
-              <Reveal as="li" key={c} delay={i * 45}>
-                <span className="display text-[clamp(1.5rem,3.4vw,2.5rem)]">{c}</span>
-              </Reveal>
-            ))}
-          </ul>
+          <ScrollDrift x={-90}>
+            <ul className="flex flex-wrap items-baseline gap-x-10 gap-y-5">
+              {clientWall.map((c, i) => (
+                <Reveal as="li" key={c} delay={i * 45}>
+                  <span className="display text-[clamp(1.5rem,3.4vw,2.5rem)]">{c}</span>
+                </Reveal>
+              ))}
+            </ul>
+          </ScrollDrift>
         </div>
       </section>
 
       {/* Recent credits, abbreviated. The full list lives on /film. */}
       <section className="gutter" style={{ paddingBlock: "var(--section)" }}>
         <div className="mb-12 flex flex-wrap items-baseline justify-between gap-6">
-          <h2 className="display text-[var(--text-h2)]">Recent credits</h2>
+          <ScrollDrift x={40}>
+            <h2 className="display text-[var(--text-h2)]">Recent credits</h2>
+          </ScrollDrift>
           <MagneticLink href="/film" className="label" strength={0.3}>
             <span style={{ color: "var(--color-accent-ink)" }}>All film &amp; campaigns →</span>
           </MagneticLink>

@@ -19,7 +19,7 @@ import { person } from "@/content/site";
  */
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden pt-24 pb-10 sm:pt-28 lg:pt-24 lg:pb-14">
+    <section className="relative flex flex-1 items-center overflow-hidden pt-24 pb-8 sm:pt-28 lg:pt-24 lg:pb-12">
       {/* A soft warm wash behind the name. The left half was a flat field of
           paper with type floating on it; this gives it some depth without
           putting a decorative object on the page. */}
@@ -35,7 +35,7 @@ export default function Hero() {
         }}
       />
 
-      <div className="gutter relative">
+      <div className="gutter relative w-full">
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Type column. Sits above the photograph where they overlap. */}
           <div className="relative z-10 order-2 lg:order-1 lg:col-span-7">
@@ -83,21 +83,27 @@ export default function Hero() {
             </p>
           </div>
 
-          {/* The frame. Width-capped so the 4:5 height stays inside the fold. */}
+          {/* The frame.
+              Side by side it is sized by HEIGHT — `height: 64svh` with a
+              4:5 ratio, so the width follows. That fills the screen as
+              large as it can while staying inside the fold. (Setting
+              max-height alongside aspect-ratio does the opposite: it
+              constrains a width-driven box and shrinks it. That was the
+              earlier bug.) Stacked, it goes back to width-driven. */}
           <div
-            className="order-1 w-full lg:order-2 lg:col-span-5 lg:justify-self-end"
+            className="order-1 flex w-full justify-center lg:order-2 lg:col-span-5 lg:justify-end"
             style={{ animation: "hero-wipe 1.2s var(--ease-out-expo) both" }}
           >
             <div
-              className="hero-parallax relative aspect-[4/5] w-full overflow-hidden"
-              style={{ maxWidth: "min(100%, 27rem)", background: "var(--color-sand)" }}
+              className="hero-parallax relative aspect-[4/5] w-full max-w-[26rem] overflow-hidden lg:w-[min(100%,54svh)] lg:max-w-none"
+              style={{ background: "var(--color-sand)" }}
             >
               <Image
                 src="/photos/hero.jpg"
                 alt="Rameen Jafri in bridal red and gold, looking back over her shoulder"
                 fill
                 priority
-                sizes="(max-width: 1024px) min(100vw, 27rem), 27rem"
+                sizes="(max-width: 1024px) min(100vw, 26rem), min(45vw, 54vh)"
                 className="object-cover object-top"
                 style={{ animation: "hero-settle 1.6s var(--ease-out-expo) both" }}
               />
