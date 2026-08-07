@@ -6,7 +6,7 @@ import Grain from "@/components/Grain";
 import SmoothScroll from "@/components/SmoothScroll";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
-import { person, siteUrl } from "@/content/site";
+import { contentIsReal, person, siteUrl } from "@/content/site";
 
 // Didone display against a newsprint grotesque. Two families, real contrast axis.
 const bodoni = Bodoni_Moda({
@@ -39,7 +39,11 @@ export const metadata: Metadata = {
     type: "profile",
   },
   twitter: { card: "summary_large_image" },
-  robots: { index: true, follow: true },
+  // Not indexable until the placeholder credits and stock photography are
+  // replaced. See `contentIsReal` in content/site.ts.
+  robots: contentIsReal
+    ? { index: true, follow: true }
+    : { index: false, follow: false, nocache: true },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

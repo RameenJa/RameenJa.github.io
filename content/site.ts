@@ -190,4 +190,16 @@ export const nav = [
   { href: "/resume", label: "Résumé" },
 ];
 
-export const siteUrl = "https://rameenjafri.com"; // PLACEHOLDER — set to the real domain
+export const siteUrl = "https://rameenja.github.io"; // update when the custom domain is connected
+
+/* ---------- Search engine visibility ---------- */
+/**
+ * While the site still carries placeholder credits, measurements and stock
+ * photography, it must not be indexed. Those are invented facts published
+ * under a real person's name, and a casting director finding them in a
+ * search result is a real problem.
+ *
+ * Flip this to `true` once every `// PLACEHOLDER` above has been replaced
+ * with Rameen's own work. Nothing else needs to change.
+ */
+export const contentIsReal = false;
