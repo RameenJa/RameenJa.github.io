@@ -146,21 +146,34 @@ export default function CustomCursor() {
           />
           {/* viewfinder hump */}
           <rect x="9" y="2.5" width="10" height="4" rx="1.5" fill="var(--color-espresso)" />
-          {/* lens */}
-          <circle cx="19" cy="17" r={lens + 3} fill="color-mix(in oklab, var(--color-bg) 22%, transparent)" />
+
+          {/* Lens: a silver barrel around dark glass, which is what a lens
+              actually looks like. The persimmon version read as a toy. */}
+          <circle cx="19" cy="17" r={lens + 3} fill="#b9bcc0" />
+          <circle cx="19" cy="17" r={lens + 1.6} fill="#8f9398" />
           <motion.circle
             cx="19"
             cy="17"
             r={lens}
-            fill="var(--color-accent)"
+            fill="url(#lensGlass)"
             animate={{ r: lens }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
           />
-          <circle cx="19" cy="17" r={lens * 0.45} fill="var(--color-espresso)" />
-          {/* glint */}
-          <circle cx={19 - lens * 0.4} cy={17 - lens * 0.4} r="1.1" fill="#fff" opacity="0.85" />
+          <circle cx="19" cy="17" r={lens * 0.4} fill="#0d1013" />
+          {/* the coating catches the light, the way real glass does */}
+          <circle cx={19 - lens * 0.34} cy={17 - lens * 0.36} r={lens * 0.3} fill="#fff" opacity="0.55" />
+          <circle cx={19 + lens * 0.36} cy={17 + lens * 0.34} r={lens * 0.16} fill="#fff" opacity="0.22" />
+
           {/* shutter button */}
-          <rect x="4" y="7.5" width="4" height="2" rx="1" fill="var(--color-accent-soft)" />
+          <rect x="4" y="7.5" width="4" height="2" rx="1" fill="#c8ccd0" />
+
+          <defs>
+            <radialGradient id="lensGlass" cx="34%" cy="30%" r="78%">
+              <stop offset="0%" stopColor="#5c6b74" />
+              <stop offset="52%" stopColor="#2b3339" />
+              <stop offset="100%" stopColor="#12171b" />
+            </radialGradient>
+          </defs>
         </svg>
       </motion.div>
 

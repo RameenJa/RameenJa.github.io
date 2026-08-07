@@ -145,8 +145,8 @@ export default function Home() {
       <section className="gutter" style={{ paddingBottom: "var(--section)" }}>
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
           <Reveal>
-            <div className="grid grid-cols-2 gap-4">
-              {headshots.slice(0, 4).map((h) => (
+            <div className="grid grid-cols-3 gap-4 lg:grid-cols-3">
+              {headshots.slice(0, 3).map((h) => (
                 <div key={h.src} className="relative" style={{ aspectRatio: "3 / 4", background: "var(--color-sand)" }}>
                   <Image src={h.src} alt={h.alt} fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover" />
                 </div>
@@ -157,16 +157,16 @@ export default function Home() {
           <Reveal delay={100}>
             <h2 className="display text-[var(--text-h2)]">Headshots</h2>
             <p className="measure mt-5" style={{ color: "var(--color-ink-2)" }}>
-              Current headshots in natural light. Every file on the headshots page downloads
-              at full resolution, and the whole set comes as one zip.
+              Current headshots in natural light, filed with the rest of the work. Every
+              frame downloads at full resolution, and the set comes as one zip.
             </p>
             <Link
-              href="/headshots"
+              href="/portfolio"
               data-cursor-target="link"
               className="label mt-8 inline-block"
               style={{ color: "var(--color-accent-ink)" }}
             >
-              Open the headshots →
+              Open the portfolio →
             </Link>
           </Reveal>
         </div>

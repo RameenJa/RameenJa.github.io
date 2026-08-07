@@ -3,7 +3,7 @@ import Image from "next/image";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
 import StatBlock from "@/components/StatBlock";
-import { credits, downloads, headshots, person, skills, training } from "@/content/site";
+import { book, credits, downloads, person, skills, training } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Résumé",
@@ -14,6 +14,7 @@ const KIND_ORDER = ["Film", "Television", "Commercial", "Campaign", "Theatre", "
 
 export default function ResumePage() {
   const pdf = downloads.find((d) => d.file.endsWith("resume.pdf"));
+  const edinburgh = book.find((p) => p.caption === "Edinburgh") ?? book[0];
   const grouped = KIND_ORDER.map((kind) => ({
     kind,
     rows: credits.filter((c) => c.kind === kind),
@@ -23,7 +24,7 @@ export default function ResumePage() {
     <>
       <PageHeader
         title="Résumé"
-        lede="Appearance, casting facts, training and every credit. The one-page PDF is the same information, formatted for a casting file."
+        lede="Every credit to date, and the casting facts. The one-page PDF is the same information, formatted for a casting file."
         aside={
           pdf && (
             <a
@@ -51,14 +52,14 @@ export default function ResumePage() {
           <Reveal delay={100}>
             <div className="relative" style={{ aspectRatio: "3 / 4", background: "var(--color-sand)" }}>
               <Image
-                src={headshots[0].src}
-                alt={headshots[0].alt}
+                src={edinburgh.src}
+                alt={edinburgh.alt}
                 fill
                 sizes="18rem"
-                className="object-cover"
+                className="object-cover object-[50%_35%]"
               />
             </div>
-            <p className="label mt-3">Current theatrical headshot</p>
+            <p className="label mt-3">Edinburgh, 2026</p>
           </Reveal>
         </div>
       </section>

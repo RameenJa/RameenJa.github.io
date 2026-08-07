@@ -17,7 +17,7 @@ export type Photo = {
   h: number;
   caption?: string;
   credit?: string;
-  tag?: "Editorial" | "Campaign" | "Beauty" | "Runway" | "Motion";
+  tag?: "Headshots" | "Editorial" | "Beauty";
 };
 
 export type Clip = {
@@ -116,10 +116,9 @@ export const clips: Clip[] = [];
 /* Headshots render on a forced 3:4 grid, where uniformity is the point, so
    `w`/`h` here are only used by the lightbox. */
 export const headshots: Photo[] = [
-  { src: "/photos/headshots/headshot-01.jpg", alt: "Headshot in a black top against a warm wall, direct eye line", w: 1000, h: 1500, caption: "Natural light" },
-  { src: "/photos/headshots/headshot-02.jpg", alt: "Headshot in a blue-green top, smiling to camera", w: 1000, h: 1500, caption: "Commercial" },
-  { src: "/photos/headshots/headshot-03.jpg", alt: "Headshot in a rose satin kurta, natural light", w: 1000, h: 1500, caption: "Colour" },
-  { src: "/photos/headshots/headshot-04.jpg", alt: "Styled portrait in gold embroidery, hair swept back", w: 1125, h: 1500, caption: "Styled" },
+  { src: "/photos/headshots/headshot-01.jpg", alt: "Headshot in a black top against a warm wall, direct eye line", w: 1000, h: 1500, tag: "Headshots", caption: "Natural light" },
+  { src: "/photos/headshots/headshot-02.jpg", alt: "Headshot in a blue-green top, smiling to camera", w: 1000, h: 1500, tag: "Headshots", caption: "Commercial" },
+  { src: "/photos/headshots/headshot-03.jpg", alt: "Headshot in a rose satin kurta, natural light", w: 1000, h: 1500, tag: "Headshots", caption: "Colour" },
 ];
 
 /* ---------- The book ---------- */
@@ -130,7 +129,7 @@ export const headshots: Photo[] = [
    identical 2:3 frames read as a database, not a book. */
 export const book: Photo[] = [
   { src: "/photos/book/book-01.jpg", alt: "Bridal portrait in red and gold, looking back over the shoulder", w: 1200, h: 1800, tag: "Beauty", caption: "Bridal" },
-  { src: "/photos/book/book-02.jpg", alt: "Red and gold lehenga spread wide, shot from below against an open sky", w: 1200, h: 1800, tag: "Editorial", caption: "Movement" },
+  { src: "/photos/book/book-02.jpg", alt: "Red and gold lehenga spread wide, shot from below", w: 1538, h: 1800, tag: "Editorial", caption: "Movement" },
   { src: "/photos/book/book-03.jpg", alt: "Beside a red telephone box on Westminster Bridge Road, Big Ben behind", w: 1200, h: 1800, tag: "Editorial", caption: "London" },
   { src: "/photos/book/book-04.jpg", alt: "At the railings of Buckingham Palace in a black top and denim", w: 1200, h: 1800, tag: "Editorial", caption: "Westminster" },
   { src: "/photos/book/book-05.jpg", alt: "Walking Whitehall in the afternoon sun, Big Ben in the distance", w: 1200, h: 1800, tag: "Editorial", caption: "On the street" },
@@ -138,10 +137,19 @@ export const book: Photo[] = [
 ];
 
 /**
- * Only the tags actually in use. A filter pill that always returns nothing
- * is worse than no pill: it reads as a broken page.
+ * Headshots and the book render on ONE page, not two tabs.
+ *
+ * Splitting nine photographs across two navigation items left both looking
+ * thin, and a visitor has to click twice to see everything. They are one
+ * gallery with a Headshots filter, which keeps the casting-specific set one
+ * click away without giving it a half-empty page of its own.
+ *
+ * `headshots` stays a separate array because other things depend on it: the
+ * comp card, the credit-strip fallback, and the print-resolution zip.
  */
-export const bookFilters = ["All", "Editorial", "Beauty"] as const;
+export const gallery: Photo[] = [...headshots, ...book];
+
+export const bookFilters = ["All", "Headshots", "Editorial", "Beauty"] as const;
 
 /* ---------- Credits ---------- */
 
@@ -240,7 +248,6 @@ export const enquiryTypes = [
 
 export const nav = [
   { href: "/", label: "Home" },
-  { href: "/headshots", label: "Headshots" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/film", label: "Film & Campaigns" },
   { href: "/resume", label: "Résumé" },

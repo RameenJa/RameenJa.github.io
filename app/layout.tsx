@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     description: person.strapline,
     url: siteUrl,
     siteName: person.name,
-    images: [{ url: "/photos/headshots/headshot-01.jpg", width: 1400, height: 2100 }],
+    images: [{ url: "/photos/headshots/headshot-01.jpg", width: 1000, height: 1500 }],
     type: "profile",
   },
   twitter: { card: "summary_large_image" },
