@@ -172,10 +172,14 @@ html[data-cursor="custom"] [role="button"] {
     opacity: 1;
   }
 
+  /* Travel far enough to be seen. The first pass moved 20px and faded,
+     which on a warm light page is close to invisible: it read as "the
+     page just scrolls". 2.75rem plus a slight scale is legible motion
+     without being theatrical. */
   .reveal[data-reveal="pending"] {
     opacity: 0;
-    clip-path: inset(14% 0 0 0);
-    transform: translateY(1.25rem);
+    clip-path: inset(18% 0 0 0);
+    transform: translateY(2.75rem) scale(0.985);
   }
 
   .reveal[data-reveal="in"] {
@@ -183,9 +187,9 @@ html[data-cursor="custom"] [role="button"] {
     clip-path: inset(0 0 0 0);
     transform: none;
     transition:
-      opacity 0.9s var(--ease-out-expo),
-      clip-path 1.1s var(--ease-out-expo),
-      transform 1.1s var(--ease-out-expo);
+      opacity 0.7s var(--ease-out-quart),
+      clip-path 1s var(--ease-out-expo),
+      transform 1s var(--ease-out-expo);
   }
 }
 
@@ -325,5 +329,28 @@ html[data-cursor="custom"] [role="button"] {
 @media (max-width: 640px) {
   .credit-table {
     table-layout: auto;
+  }
+}
+
+/* The marquee under the hero. A small in-flow transform, not the
+   full-screen composited layer that broke rendering earlier. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
   }
 }

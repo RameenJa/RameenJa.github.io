@@ -6,14 +6,15 @@ import { useEffect, useRef, type ElementType, type ReactNode } from "react";
 const FAILSAFE_MS = 2500;
 
 /**
- * Enhances an already-painted default. Three guarantees, in order:
+ * Scroll reveal. Three guarantees, in order:
  *
  *  1. The element renders in its FINAL state. Hiding requires JS to add
  *     `data-reveal="pending"`, so no-JS and server renders show content.
- *  2. Anything already on screen at mount is never hidden at all.
- *  3. A failsafe timer clears `pending` unconditionally. A stalled
- *     IntersectionObserver, a background tab, or a paused compositor
- *     costs the animation and never the content.
+ *  2. A failsafe timer clears `pending` unconditionally, so a stalled
+ *     observer or a paused compositor costs the animation, never content.
+ *  3. Elements already on screen at mount still play, one frame later.
+ *     Skipping them meant the whole first screen had no motion at all,
+ *     which is why the animation read as "nothing is happening".
  */
 export default function Reveal({
   children,
@@ -33,18 +34,26 @@ export default function Reveal({
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    // Already on screen: leave it alone, there is nothing to reveal.
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) return;
-
     el.dataset.reveal = "pending";
     el.style.transitionDelay = `${delay}ms`;
 
     const show = () => {
       el.dataset.reveal = "in";
     };
-
     const failsafe = window.setTimeout(show, FAILSAFE_MS);
+
+    const rect = el.getBoundingClientRect();
+    const onScreen = rect.top < window.innerHeight && rect.bottom > 0;
+
+    if (onScreen) {
+      // Already visible: play on the next frame so the browser paints the
+      // hidden state first and the transition actually runs.
+      const raf = requestAnimationFrame(() => requestAnimationFrame(show));
+      return () => {
+        cancelAnimationFrame(raf);
+        window.clearTimeout(failsafe);
+      };
+    }
 
     const io = new IntersectionObserver(
       ([entry]) => {
@@ -52,7 +61,7 @@ export default function Reveal({
         show();
         io.disconnect();
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+      { rootMargin: "0px 0px -12% 0px", threshold: 0.05 },
     );
 
     io.observe(el);

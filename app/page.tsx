@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Hero from "@/components/Hero";
+import Marquee from "@/components/Marquee";
 import Reveal from "@/components/Reveal";
 import StatBlock from "@/components/StatBlock";
 import ReelSlot from "@/components/ReelSlot";
@@ -14,6 +15,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Marquee />
 
       {/* The reel sits immediately under the fold. Casting leads with it. */}
       <section className="gutter" style={{ paddingBlock: "clamp(4rem, 8vw, 7rem)" }}>
