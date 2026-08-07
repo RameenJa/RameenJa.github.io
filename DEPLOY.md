@@ -19,22 +19,33 @@ Run this and follow the prompts — pick **GitHub.com**, **HTTPS**, and
 the code there.
 
 ```bash
-gh auth login
+env -u GITHUB_TOKEN gh auth login
 ```
 
-This stores a token in your Mac's keychain. It's the safest option: your
-password never gets typed into a terminal and never leaves your machine.
+This stores a token in the Mac keychain. Your password is never typed into a
+terminal and never leaves the machine.
 
-> No `gh` installed? `brew install gh` first. Or skip this and let git prompt
-> you at step 3, using a **personal access token** as the password (create one
-> at **Settings → Developer settings → Personal access tokens → Tokens
-> (classic)** with the `repo` and `workflow` scopes). Your account password on
-> its own will not work.
+### Why `env -u GITHUB_TOKEN`
+
+This Mac exports `GITHUB_TOKEN` on line 1 of `~/.zshrc`. That token belongs to
+the **mohltbot** automation account, and `gh` prefers an environment token over
+anything you log in with — which is why a plain `gh auth login` answers:
+
+> The value of the GITHUB_TOKEN environment variable is being used for
+> authentication.
+
+`env -u GITHUB_TOKEN` clears it for that single command only.
+
+**Do not delete the line from `~/.zshrc`.** The scheduled tasks and autopush on
+this machine depend on it. Every `gh` and `git push` command in this guide is
+prefixed the same way, so the two accounts never collide.
+
+> No `gh` installed? `brew install gh` first.
 
 ## 2. Create the repository
 
 ```bash
-gh repo create RameenJa.github.io --public --description "Rameen Jafri — acting and modelling portfolio"
+env -u GITHUB_TOKEN gh repo create RameenJa.github.io --public --description "Rameen Jafri — acting and modelling portfolio"
 ```
 
 Or on the web: **[github.com/new](https://github.com/new)**, name it exactly
@@ -45,7 +56,7 @@ has files and those would collide.
 ## 3. Push
 
 ```bash
-cd /Users/main/rameen-portfolio && git push -u origin main
+cd /Users/main/rameen-portfolio && env -u GITHUB_TOKEN git push -u origin main
 ```
 
 ## 4. Turn Pages on
@@ -60,7 +71,7 @@ live at `https://rameenja.github.io`.
 Or from the terminal:
 
 ```bash
-gh api -X POST repos/RameenJa/RameenJa.github.io/pages -f build_type=workflow
+env -u GITHUB_TOKEN gh api -X POST repos/RameenJa/RameenJa.github.io/pages -f build_type=workflow
 ```
 
 ## 5. Connect the domain.com domain
@@ -120,7 +131,7 @@ GitHub is still issuing the certificate; check again in an hour.
 Open [`content/site.ts`](content/site.ts), set `siteUrl` to the real domain, then:
 
 ```bash
-cd /Users/main/rameen-portfolio && git add -A && git commit -m "Set the live domain" && git push
+cd /Users/main/rameen-portfolio && git add -A && git commit -m "Set the live domain" && env -u GITHUB_TOKEN git push
 ```
 
 `siteUrl` is what social previews and search engines use. Wrong value means
@@ -133,7 +144,7 @@ link previews point at the wrong place.
 Any edit, then:
 
 ```bash
-cd /Users/main/rameen-portfolio && git add -A && git commit -m "Update photos" && git push
+cd /Users/main/rameen-portfolio && git add -A && git commit -m "Update photos" && env -u GITHUB_TOKEN git push
 ```
 
 The Actions tab shows the deploy. Live in about two minutes.
