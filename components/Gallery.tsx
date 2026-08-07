@@ -13,11 +13,9 @@ import type { Photo } from "@/content/site";
 export default function Gallery({
   photos,
   variant = "masonry",
-  showCaptions = true,
 }: {
   photos: Photo[];
   variant?: "masonry" | "grid";
-  showCaptions?: boolean;
 }) {
   const [open, setOpen] = useState<number | null>(null);
 
@@ -47,14 +45,10 @@ export default function Gallery({
           />
         </div>
 
-        {showCaptions && (photo.caption || photo.tag) && (
-          <div className="mt-3 flex items-baseline justify-between gap-4">
-            <span className="text-[0.875rem]" style={{ color: "var(--color-ink-2)" }}>
-              {photo.caption}
-            </span>
-            {photo.tag && <span className="label">{photo.tag}</span>}
-          </div>
-        )}
+        {/* No caption or category strip under the frames. "Edinburgh /
+            Editorial" meant nothing to a visitor and interrupted the grid;
+            the photographs carry themselves. The captions still live in
+            content/site.ts and appear in the lightbox and the alt text. */}
       </button>
     </Reveal>
   );

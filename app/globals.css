@@ -310,3 +310,20 @@ html[data-cursor="custom"] [role="button"] {
     color: #555;
   }
 }
+
+/* Résumé credits.
+   Fixed layout keeps Role and Production at the same x in every group, so
+   the page stays scannable. Below 640px the Production column is hidden and
+   the remaining columns get too narrow for a word like "Background" — it
+   overflows its cell rather than wrapping. Auto layout there sizes to the
+   content instead; cross-group alignment matters far less on one column. */
+.credit-table {
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+@media (max-width: 640px) {
+  .credit-table {
+    table-layout: auto;
+  }
+}

@@ -78,7 +78,7 @@ export default function ResumePage() {
                   sizes each group's columns independently, so Role and
                   Production land at a different x in every block and the
                   page stops being scannable. */}
-              <table className="w-full text-left" style={{ tableLayout: "fixed", borderCollapse: "collapse" }}>
+              <table className="credit-table w-full text-left">
                 <caption className="sr-only">{group.kind} credits</caption>
                 <colgroup>
                   <col style={{ width: "34%" }} />

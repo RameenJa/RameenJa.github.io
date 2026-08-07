@@ -12,7 +12,11 @@ export default function SiteFooter() {
             <a
               href={`mailto:${person.email}`}
               data-cursor-target="link"
-              className="display block text-[clamp(1.75rem,4.5vw,3rem)] transition-colors duration-300"
+              /* Sized to fit the column, not to look big. A longer address
+                 than the one this was built with overflowed into the Pages
+                 list; `break-words` makes that impossible whatever the
+                 address becomes. */
+              className="display block break-words text-[clamp(1.5rem,3.2vw,2.25rem)] transition-colors duration-300"
             >
               {person.email}
             </a>

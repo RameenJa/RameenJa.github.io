@@ -86,11 +86,14 @@ export default function Hero() {
             style={{ animation: "hero-wipe 1.2s var(--ease-out-expo) both" }}
           >
             <div
-              /* Stacked: a fixed height so the frame fills the width and
-                 crops. `aspect-ratio` plus `max-height` would shrink the
-                 width instead and leave half the screen empty on an iPad.
-                 Side by side: back to a ratio, capped by viewport height. */
-              className="hero-parallax relative w-full overflow-hidden h-[52svh] lg:h-auto lg:aspect-[4/5] lg:max-h-[70svh]"
+              /* The file is cropped to 4:5 and the frame is 4:5, so the
+                 whole photograph shows and CSS crops nothing, at every
+                 width. Deliberately no `max-height`: combined with
+                 `aspect-ratio` it constrains the height and shrinks the
+                 *width* to keep the ratio, which is what left half an iPad
+                 screen empty before. `object-top` is belt and braces — if
+                 anything ever does trim, it takes the dress, not her face. */
+              className="hero-parallax relative w-full overflow-hidden aspect-[4/5]"
               style={{ background: "var(--color-sand)" }}
             >
               <Image
@@ -99,7 +102,7 @@ export default function Hero() {
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 45vw"
-                className="object-cover object-[52%_16%]"
+                className="object-cover object-top"
                 style={{ animation: "hero-settle 1.6s var(--ease-out-expo) both" }}
               />
             </div>

@@ -17,7 +17,7 @@ export type Photo = {
   h: number;
   caption?: string;
   credit?: string;
-  tag?: "Headshots" | "Editorial" | "Beauty";
+  tag?: "Headshots" | "Portfolio";
 };
 
 export type Clip = {
@@ -132,12 +132,12 @@ export const headshots: Photo[] = [
    you swap a file, update the pair. The mix of ratios is deliberate: twelve
    identical 2:3 frames read as a database, not a book. */
 export const book: Photo[] = [
-  { src: "/photos/book/book-01.jpg", alt: "Bridal portrait in red and gold, looking back over the shoulder", w: 1200, h: 1800, tag: "Beauty", caption: "Bridal" },
-  { src: "/photos/book/book-02.jpg", alt: "Red and gold lehenga spread wide, shot from below", w: 1538, h: 1800, tag: "Editorial", caption: "Movement" },
-  { src: "/photos/book/book-03.jpg", alt: "Beside a red telephone box on Westminster Bridge Road, Big Ben behind", w: 1200, h: 1800, tag: "Editorial", caption: "London" },
-  { src: "/photos/book/book-04.jpg", alt: "At the railings of Buckingham Palace in a black top and denim", w: 1200, h: 1800, tag: "Editorial", caption: "Westminster" },
-  { src: "/photos/book/book-05.jpg", alt: "Walking Whitehall in the afternoon sun, Big Ben in the distance", w: 1200, h: 1800, tag: "Editorial", caption: "On the street" },
-  { src: "/photos/book/book-06.jpg", alt: "Outside St Giles' Cathedral in Edinburgh, sunglasses pushed up", w: 1200, h: 1800, tag: "Editorial", caption: "Edinburgh" },
+  { src: "/photos/book/book-01.jpg", alt: "Bridal portrait in red and gold, looking back over the shoulder", w: 1200, h: 1800, tag: "Portfolio", caption: "Bridal" },
+  { src: "/photos/book/book-02.jpg", alt: "Red and gold lehenga spread wide, shot from below", w: 1538, h: 1800, tag: "Portfolio", caption: "Movement" },
+  { src: "/photos/book/book-03.jpg", alt: "Beside a red telephone box on Westminster Bridge Road, Big Ben behind", w: 1200, h: 1800, tag: "Portfolio", caption: "London" },
+  { src: "/photos/book/book-04.jpg", alt: "At the railings of Buckingham Palace in a black top and denim", w: 1200, h: 1800, tag: "Portfolio", caption: "Westminster" },
+  { src: "/photos/book/book-05.jpg", alt: "Walking Whitehall in the afternoon sun, Big Ben in the distance", w: 1200, h: 1800, tag: "Portfolio", caption: "On the street" },
+  { src: "/photos/book/book-06.jpg", alt: "Outside St Giles' Cathedral in Edinburgh, sunglasses pushed up", w: 1200, h: 1800, tag: "Portfolio", caption: "Edinburgh" },
 ];
 
 /**
@@ -153,7 +153,11 @@ export const book: Photo[] = [
  */
 export const gallery: Photo[] = [...headshots, ...book];
 
-export const bookFilters = ["All", "Headshots", "Editorial", "Beauty"] as const;
+/* Plain words. "Editorial" and "Beauty" are industry shorthand that meant
+   nothing to Rameen and would mean nothing to most visitors either; with
+   nine photographs the split that actually helps is headshots vs the rest.
+   Add finer categories back when there is enough work to need them. */
+export const bookFilters = ["All", "Headshots", "Portfolio"] as const;
 
 /* ---------- Credits ---------- */
 

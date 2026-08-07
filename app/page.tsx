@@ -205,12 +205,7 @@ function Frame({
           style={{ transitionTimingFunction: "var(--ease-out-expo)" }}
         />
       </div>
-      <figcaption className="mt-3 flex items-baseline justify-between gap-4">
-        <span className="text-[0.875rem]" style={{ color: "var(--color-ink-2)" }}>
-          {photo.caption}
-        </span>
-        <span className="label">{photo.tag}</span>
-      </figcaption>
+
     </figure>
   );
 }

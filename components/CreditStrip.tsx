@@ -15,7 +15,8 @@ export default function CreditStrip({ credits }: { credits: Credit[] }) {
      with a "hover me" prompt is dead space on an image-led page. */
   const withStill = credits.findIndex((c) => c.still);
   const shown = credits[active ?? (withStill === -1 ? 0 : withStill)] ?? null;
-  const fallbackImage = headshots[0];
+  // The rose satin portrait against the plain wall, Rameen's pick.
+  const fallbackImage = headshots[2] ?? headshots[0];
 
   return (
     <div className="grid gap-12 lg:grid-cols-[1fr_22rem] lg:gap-16">
