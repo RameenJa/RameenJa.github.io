@@ -280,3 +280,33 @@ html[data-cursor="custom"] [role="button"] {
     scroll-behavior: auto !important;
   }
 }
+
+/* Printing. The camera cursor is position:fixed, which a print engine
+   treats as page furniture: it repeats on every sheet and pushed the
+   one-page résumé onto a second page. Site chrome goes too — nobody wants
+   a nav bar stapled to a casting résumé. */
+@media print {
+  .cursor-mark,
+  .grain-layer,
+  header,
+  footer,
+  nav {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  main {
+    padding-top: 0 !important;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.75em;
+    color: #555;
+  }
+}

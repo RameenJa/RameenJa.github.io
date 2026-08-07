@@ -12,7 +12,8 @@ export default function PrintLayout({ children }: { children: React.ReactNode })
         body > footer,
         body > a[href="#main"],
         .grain-layer,
-        .vignette-layer { display: none !important; }
+        .vignette-layer,
+        .cursor-mark { display: none !important; }
         html, body { background: #fff !important; }
         body { overflow: visible !important; }
         main { padding: 0 !important; }

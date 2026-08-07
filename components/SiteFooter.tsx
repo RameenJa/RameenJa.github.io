@@ -74,7 +74,10 @@ export default function SiteFooter() {
                     className="inline-block py-1 text-[0.9375rem] transition-colors duration-300"
                     style={{ color: "var(--color-on-dark-2)" }}
                   >
-                    Instagram
+                    Instagram{" "}
+                    <span style={{ color: "var(--color-on-dark-2)", opacity: 0.72, fontSize: "0.8125rem" }}>
+                      @{person.instagram.replace(/\/$/, "").split("/").pop()}
+                    </span>
                   </a>
                 </li>
               )}

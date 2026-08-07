@@ -108,7 +108,7 @@ export default function CustomCursor() {
       {/* The camera */}
       <motion.div
         aria-hidden
-        className="pointer-events-none fixed top-0 left-0"
+        className="cursor-mark pointer-events-none fixed top-0 left-0"
         style={{
           x: camX,
           y: camY,
@@ -182,7 +182,7 @@ export default function CustomCursor() {
         <motion.div
           key={f.id}
           aria-hidden
-          className="pointer-events-none fixed top-0 left-0 rounded-full"
+          className="cursor-mark pointer-events-none fixed top-0 left-0 rounded-full"
           style={{
             x: f.x,
             y: f.y,

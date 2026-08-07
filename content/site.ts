@@ -50,8 +50,8 @@ export const person = {
   location: "San Francisco, CA",
   /** Set to null when not currently available. */
   availability: "Available for bookings",
-  email: "hello@rameenjafri.com", // PLACEHOLDER — set your real booking address
-  instagram: "https://instagram.com/", // PLACEHOLDER
+  email: "rameenjafri@hotmail.com",
+  instagram: "https://instagram.com/rameenjafri_",
   imdb: null as string | null, // PLACEHOLDER — paste the IMDb URL when there is one
   /** Leave `agency: null` if unrepresented; the contact block adapts. */
   agency: null as { name: string; contact: string; email: string } | null,
@@ -62,12 +62,16 @@ export const person = {
    bust/waist/hips, dress, shoe, hair, eyes.                       */
 
 /**
- * NEEDS YOUR NUMBERS. Deliberately empty rather than guessed — a wrong
- * measurement wastes a booker's time and yours. Every section on the site
- * that reads these hides itself while the list is empty, so the page stays
- * clean until you fill them in. See YOUR-CONTENT.md.
+ * MEASUREMENTS — hidden until you have them.
  *
- * Fill in like: { label: "Height", value: "5′5″ / 165 cm" }
+ * The section is built and ready; it just does not render while this list
+ * is empty, so the résumé and comp card stay clean instead of showing
+ * blank rows. Uncomment the lines below and fill in the values and it
+ * reappears everywhere at once: the résumé page, the home stat block, and
+ * the back of the comp card. Nothing else needs changing.
+ *
+ * Standard agency set. Rough is fine to start; get them measured properly
+ * before signing with anyone.
  */
 export const stats: { label: string; value: string }[] = [
   // { label: "Height", value: "" },
