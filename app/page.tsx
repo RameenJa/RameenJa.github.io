@@ -3,9 +3,9 @@ import Link from "next/link";
 import Hero from "@/components/Hero";
 import Reveal from "@/components/Reveal";
 import StatBlock from "@/components/StatBlock";
-import VideoFrame from "@/components/VideoFrame";
+import ReelSlot from "@/components/ReelSlot";
 import MagneticLink from "@/components/MagneticLink";
-import { book, clientWall, credits, downloads, headshots, person, reel } from "@/content/site";
+import { book, clientWall, credits, downloads, headshots, person } from "@/content/site";
 
 export default function Home() {
   const featured = book.slice(0, 5);
@@ -18,7 +18,7 @@ export default function Home() {
       {/* The reel sits immediately under the fold. Casting leads with it. */}
       <section className="gutter" style={{ paddingBlock: "clamp(4rem, 8vw, 7rem)" }}>
         <Reveal>
-          <VideoFrame src={reel.src} poster={reel.poster} title={reel.title} meta={reel.meta} />
+          <ReelSlot />
         </Reveal>
       </section>
 
@@ -157,8 +157,8 @@ export default function Home() {
           <Reveal delay={100}>
             <h2 className="display text-[var(--text-h2)]">Headshots</h2>
             <p className="measure mt-5" style={{ color: "var(--color-ink-2)" }}>
-              Theatrical, commercial and beauty, plus current digitals shot without makeup. Every file
-              on the headshots page downloads at print resolution.
+              Current headshots in natural light. Every file on the headshots page downloads
+              at full resolution, and the whole set comes as one zip.
             </p>
             <Link
               href="/headshots"

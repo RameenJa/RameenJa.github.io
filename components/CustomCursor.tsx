@@ -1,36 +1,45 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
 
 type CursorState = "default" | "view" | "play" | "link";
 
-const LABEL: Record<CursorState, string> = {
-  default: "",
-  view: "View",
-  play: "Play",
-  link: "",
-};
+type Flash = { id: number; x: number; y: number };
 
 /**
- * A persimmon dot that tracks the pointer exactly and a ring that lags
- * behind it on a spring. Over an image the ring fills and reads VIEW; over
- * video, PLAY; over a link it goes magnetic.
+ * A little camera that follows the pointer, and fires its flash when you
+ * click. Over an image the lens opens wide; over video it becomes a record
+ * dot; over a link it tilts.
  *
- * Unmounts entirely on coarse pointers and under prefers-reduced-motion,
- * where the system cursor is the correct answer. That is what keeps it off
- * iPhone and iPad rather than leaving a stuck dot on screen.
+ * The flash is deliberately a small local burst, not a full-screen white
+ * frame. Full-screen flashing repeated on every click would breach WCAG
+ * 2.3.1 (three flashes in a second) and is a genuine seizure risk. This
+ * version is a single non-repeating burst peaking at 55% opacity over about
+ * 260px — well under 25% of the viewport, so it is nowhere near the flash
+ * threshold — and is disabled entirely under prefers-reduced-motion.
+ *
+ * Unmounts on coarse pointers, so it never appears on iPhone or iPad.
+ *
+ * Note on `mix-blend-mode`: it was tried here to keep the camera legible
+ * over any photograph. It pulls the page into a single blending group in
+ * this compositing path and renders the whole backdrop black — on a wrapper
+ * and on the marks alike. The pale halo does the same job. Don't add it back.
  */
 export default function CustomCursor() {
   const reduced = useReducedMotion();
   const [enabled, setEnabled] = useState(false);
   const [state, setState] = useState<CursorState>("default");
   const [visible, setVisible] = useState(false);
+  const [firing, setFiring] = useState(false);
+  const [flashes, setFlashes] = useState<Flash[]>([]);
+  const flashId = useRef(0);
 
-  const x = useMotionValue(-100);
-  const y = useMotionValue(-100);
-  const ringX = useSpring(x, { stiffness: 220, damping: 26, mass: 0.6 });
-  const ringY = useSpring(y, { stiffness: 220, damping: 26, mass: 0.6 });
+  const x = useMotionValue(-200);
+  const y = useMotionValue(-200);
+  const camX = useSpring(x, { stiffness: 380, damping: 30, mass: 0.5 });
+  const camY = useSpring(y, { stiffness: 380, damping: 30, mass: 0.5 });
+  const tilt = useSpring(0, { stiffness: 260, damping: 22 });
 
   useEffect(() => {
     if (reduced) return;
@@ -48,6 +57,14 @@ export default function CustomCursor() {
     return () => root.removeAttribute("data-cursor");
   }, [enabled]);
 
+  const fire = useCallback((cx: number, cy: number) => {
+    const id = ++flashId.current;
+    setFlashes((f) => [...f, { id, x: cx, y: cy }]);
+    setFiring(true);
+    window.setTimeout(() => setFiring(false), 150);
+    window.setTimeout(() => setFlashes((f) => f.filter((n) => n.id !== id)), 600);
+  }, []);
+
   useEffect(() => {
     if (!enabled) return;
 
@@ -60,86 +77,115 @@ export default function CustomCursor() {
       const hit = el?.closest?.("[data-cursor-target]") as HTMLElement | null;
       const next = (hit?.dataset.cursorTarget as CursorState) ?? "default";
       setState((prev) => (prev === next ? prev : next));
+      tilt.set(next === "link" ? -8 : 0);
     };
 
+    const onDown = (e: PointerEvent) => fire(e.clientX, e.clientY);
     const onLeave = () => setVisible(false);
     const onEnter = () => setVisible(true);
 
     window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("pointerdown", onDown, { passive: true });
     document.addEventListener("pointerleave", onLeave);
     document.addEventListener("pointerenter", onEnter);
     return () => {
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerdown", onDown);
       document.removeEventListener("pointerleave", onLeave);
       document.removeEventListener("pointerenter", onEnter);
     };
-  }, [enabled, visible, x, y]);
+  }, [enabled, visible, x, y, tilt, fire]);
 
   if (!enabled) return null;
 
   const big = state === "view" || state === "play";
-  const ringSize = big ? 116 : state === "link" ? 52 : 34;
+  const scale = big ? 1.45 : 1;
+  const lens = big ? 7.5 : 5.5; // the lens opens up over a photograph
+  const bulbLit = firing;
 
   return (
-    /* Two bare fixed elements, no full-viewport wrapper.
-       `mix-blend-mode: difference` is the obvious way to stay legible over
-       both a photograph and the page, and it was tried here. It pulls the
-       page into a single blending group in this compositing path and renders
-       the entire backdrop black, on the wrapper and on the marks alike. An
-       espresso mark with a pale halo reads on paper and on a photograph
-       alike, and composites normally. Do not reintroduce the blend mode. */
     <>
+      {/* The camera */}
       <motion.div
         aria-hidden
-        className="pointer-events-none fixed top-0 left-0 rounded-full"
+        className="pointer-events-none fixed top-0 left-0"
         style={{
-          x,
-          y,
-          width: 7,
-          height: 7,
-          marginLeft: -3.5,
-          marginTop: -3.5,
-          background: "var(--color-accent)",
-          boxShadow: "0 0 0 1.5px color-mix(in oklab, var(--color-bg) 85%, transparent)",
+          x: camX,
+          y: camY,
+          rotate: tilt,
+          marginLeft: -19,
+          marginTop: -15,
           zIndex: "var(--z-cursor)",
+          filter: "drop-shadow(0 2px 6px rgba(0,0,0,.28))",
         }}
-        animate={{ opacity: visible && !big ? 1 : 0 }}
-        transition={{ duration: 0.18 }}
-      />
-      <motion.div
-        aria-hidden
-        className="pointer-events-none fixed top-0 left-0 flex items-center justify-center rounded-full"
-        style={{
-          x: ringX,
-          y: ringY,
-          width: ringSize,
-          height: ringSize,
-          marginLeft: -ringSize / 2,
-          marginTop: -ringSize / 2,
-          border: big ? "none" : "1.5px solid var(--color-accent)",
-          backgroundColor: big ? "var(--color-accent-strong)" : "transparent",
-          boxShadow: big
-            ? "0 10px 34px color-mix(in oklab, var(--color-espresso) 30%, transparent)"
-            : "0 0 0 1.5px color-mix(in oklab, var(--color-bg) 60%, transparent)",
-          zIndex: "var(--z-cursor)",
-        }}
-        animate={{ opacity: visible ? 1 : 0 }}
-        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+        animate={{ opacity: visible ? 1 : 0, scale }}
+        transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
       >
-        {big && (
-          <span
-            className="label"
-            style={{
-              color: "var(--color-bg)",
-              fontSize: 11,
-              letterSpacing: "0.18em",
-              lineHeight: 1,
-            }}
-          >
-            {LABEL[state]}
-          </span>
-        )}
+        <svg width="38" height="30" viewBox="0 0 38 30" fill="none">
+          {/* flash bulb, lights up on click */}
+          <rect
+            x="23"
+            y="0.5"
+            width="7"
+            height="4"
+            rx="1"
+            fill={bulbLit ? "#fff" : "var(--color-accent)"}
+            stroke="var(--color-espresso)"
+            strokeWidth="1"
+          />
+          {/* body */}
+          <rect
+            x="1"
+            y="5"
+            width="36"
+            height="24"
+            rx="4.5"
+            fill="var(--color-espresso)"
+            stroke="color-mix(in oklab, var(--color-bg) 88%, transparent)"
+            strokeWidth="1.5"
+          />
+          {/* viewfinder hump */}
+          <rect x="9" y="2.5" width="10" height="4" rx="1.5" fill="var(--color-espresso)" />
+          {/* lens */}
+          <circle cx="19" cy="17" r={lens + 3} fill="color-mix(in oklab, var(--color-bg) 22%, transparent)" />
+          <motion.circle
+            cx="19"
+            cy="17"
+            r={lens}
+            fill="var(--color-accent)"
+            animate={{ r: lens }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+          />
+          <circle cx="19" cy="17" r={lens * 0.45} fill="var(--color-espresso)" />
+          {/* glint */}
+          <circle cx={19 - lens * 0.4} cy={17 - lens * 0.4} r="1.1" fill="#fff" opacity="0.85" />
+          {/* shutter button */}
+          <rect x="4" y="7.5" width="4" height="2" rx="1" fill="var(--color-accent-soft)" />
+        </svg>
       </motion.div>
+
+      {/* The flash. One burst per click, local rather than full-screen. */}
+      {flashes.map((f) => (
+        <motion.div
+          key={f.id}
+          aria-hidden
+          className="pointer-events-none fixed top-0 left-0 rounded-full"
+          style={{
+            x: f.x,
+            y: f.y,
+            width: 260,
+            height: 260,
+            marginLeft: -130,
+            marginTop: -130,
+            zIndex: "var(--z-cursor)",
+            background:
+              "radial-gradient(circle, rgba(255,255,255,.9) 0%, rgba(255,255,255,.45) 32%, rgba(255,255,255,0) 68%)",
+          }}
+          initial={{ opacity: 0.55, scale: 0.2 }}
+          animate={{ opacity: 0, scale: 1 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+        />
+      ))}
     </>
   );
 }

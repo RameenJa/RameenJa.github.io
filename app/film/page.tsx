@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import CreditStrip from "@/components/CreditStrip";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
-import VideoFrame from "@/components/VideoFrame";
-import { clientWall, credits, person, reel } from "@/content/site";
+import ReelSlot from "@/components/ReelSlot";
+import { clientWall, credits, person } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Film & Campaigns",
@@ -34,7 +34,7 @@ export default function FilmPage() {
 
       <section className="gutter" style={{ paddingBottom: "clamp(4rem, 8vw, 6rem)" }}>
         <Reveal>
-          <VideoFrame src={reel.src} poster={reel.poster} title={reel.title} meta={reel.meta} />
+          <ReelSlot />
         </Reveal>
       </section>
 

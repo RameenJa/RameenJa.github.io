@@ -16,7 +16,8 @@ export const metadata: Metadata = {
 };
 
 export default function PrintCompCard() {
-  const back = [headshots[1], book[1], book[4], book[8]].filter(Boolean);
+  // Four frames that show range. Guarded so a shorter book cannot crash it.
+  const back = [headshots[1], book[0], book[1], book[2]].filter(Boolean);
 
   return (
     <>
@@ -71,6 +72,7 @@ export default function PrintCompCard() {
           </div>
 
           <div className="foot">
+            {stats.length > 0 && (
             <div className="stats">
               {stats.map((s) => (
                 <div key={s.label}>
@@ -79,6 +81,7 @@ export default function PrintCompCard() {
                 </div>
               ))}
             </div>
+            )}
             <div
               className="meta"
               style={{ marginTop: "4mm", display: "flex", justifyContent: "space-between", gap: "4mm" }}

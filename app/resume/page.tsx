@@ -123,8 +123,10 @@ export default function ResumePage() {
         </div>
       </section>
 
+      {(training.length > 0 || skills.length > 0) && (
       <section className="gutter" style={{ paddingBottom: "clamp(4rem, 8vw, 6rem)" }}>
-        <div className="grid gap-16 lg:grid-cols-2 lg:gap-20">
+        <div className={`grid gap-16 lg:gap-20 ${training.length && skills.length ? "lg:grid-cols-2" : ""}`}>
+          {training.length > 0 && (
           <Reveal>
             <h2 className="display mb-9 text-[var(--text-h2)]">Training</h2>
             <dl>
@@ -139,7 +141,9 @@ export default function ResumePage() {
               ))}
             </dl>
           </Reveal>
+          )}
 
+          {skills.length > 0 && (
           <Reveal delay={100}>
             <h2 className="display mb-9 text-[var(--text-h2)]">Special skills</h2>
             <div className="space-y-8">
@@ -161,8 +165,10 @@ export default function ResumePage() {
               ))}
             </div>
           </Reveal>
+          )}
         </div>
       </section>
+      )}
 
       {/* Downloads repeat at the foot of a long page so casting does not
           have to scroll back up. The address is not repeated here; the

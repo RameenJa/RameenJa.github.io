@@ -95,11 +95,11 @@ export default function Hero() {
             >
               <Image
                 src="/photos/hero.jpg"
-                alt="Rameen Jafri, close portrait against a red ground, eyes to camera over a black collar"
+                alt="Rameen Jafri in bridal red and gold, looking back over her shoulder"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 45vw"
-                className="object-cover object-[50%_38%]"
+                className="object-cover object-[52%_16%]"
                 style={{ animation: "hero-settle 1.6s var(--ease-out-expo) both" }}
               />
             </div>

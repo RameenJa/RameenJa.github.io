@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import type { Credit } from "@/content/site";
+import { headshots, type Credit } from "@/content/site";
 
 /**
  * Credits as a sprocketed strip: frame number, title in the display face,
@@ -13,8 +13,9 @@ export default function CreditStrip({ credits }: { credits: Credit[] }) {
   const [active, setActive] = useState<number | null>(null);
   /* Defaults to the first credit that actually has a still. An empty panel
      with a "hover me" prompt is dead space on an image-led page. */
-  const fallback = credits.findIndex((c) => c.still);
-  const shown = credits[active ?? (fallback === -1 ? 0 : fallback)] ?? null;
+  const withStill = credits.findIndex((c) => c.still);
+  const shown = credits[active ?? (withStill === -1 ? 0 : withStill)] ?? null;
+  const fallbackImage = headshots[0];
 
   return (
     <div className="grid gap-12 lg:grid-cols-[1fr_22rem] lg:gap-16">
@@ -72,30 +73,25 @@ export default function CreditStrip({ credits }: { credits: Credit[] }) {
       {/* Sticky still. Hidden below lg where there is no room for it to earn its place. */}
       <div className="hidden lg:block">
         <div className="sticky top-28">
+          {/* A credit without a still falls back to a portfolio frame,
+              captioned as one. Labelling a portfolio photo "still from
+              Freddie" would be a small lie on a page casting will check. */}
           <div
             className="relative overflow-hidden"
             style={{ aspectRatio: "3 / 4", background: "var(--color-sand)" }}
           >
-            {shown?.still ? (
-              <Image
-                key={shown.still}
-                src={shown.still}
-                alt={`Still from ${shown.title}`}
-                fill
-                sizes="22rem"
-                className="object-cover"
-              />
-            ) : (
-              <div className="grid h-full place-items-center px-8 text-center">
-                <p className="label">No still on file</p>
-              </div>
-            )}
+            <Image
+              key={shown?.still ?? fallbackImage.src}
+              src={shown?.still ?? fallbackImage.src}
+              alt={shown?.still ? `Still from ${shown.title}` : fallbackImage.alt}
+              fill
+              sizes="22rem"
+              className="object-cover"
+            />
           </div>
-          {shown && (
-            <p className="label mt-3">
-              {shown.title} · {shown.year}
-            </p>
-          )}
+          <p className="label mt-3">
+            {shown?.still ? `${shown.title} · ${shown.year}` : "Portfolio"}
+          </p>
         </div>
       </div>
     </div>

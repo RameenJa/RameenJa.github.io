@@ -52,15 +52,19 @@ export default function PrintResume() {
               {person.agency.name} · {person.agency.contact}
             </p>
           )}
-          <p className="muted" style={{ margin: 0 }}>
-            {castingFacts.find((f) => f.label === "Union")?.value}
-          </p>
+          {castingFacts.find((f) => f.label === "Union") && (
+            <p className="muted" style={{ margin: 0 }}>
+              {castingFacts.find((f) => f.label === "Union")?.value}
+            </p>
+          )}
         </div>
       </header>
 
       <hr className="rule" />
 
+      {(stats.length > 0 || castingFacts.length > 0) && (
       <div className="cols">
+        {stats.length > 0 && (
         <section>
           <h2>Appearance</h2>
           {stats.map((s) => (
@@ -70,6 +74,8 @@ export default function PrintResume() {
             </div>
           ))}
         </section>
+        )}
+        {castingFacts.length > 0 && (
         <section>
           <h2>Casting</h2>
           {castingFacts.map((s) => (
@@ -79,7 +85,9 @@ export default function PrintResume() {
             </div>
           ))}
         </section>
+        )}
       </div>
+      )}
 
       <hr className="rule" />
 
@@ -109,9 +117,12 @@ export default function PrintResume() {
         </section>
       ))}
 
+      {(training.length > 0 || skills.length > 0) && (
+      <>
       <hr className="rule" />
 
       <div className="cols">
+        {training.length > 0 && (
         <section>
           <h2>Training</h2>
           {training.map((t) => (
@@ -124,6 +135,8 @@ export default function PrintResume() {
             </div>
           ))}
         </section>
+        )}
+        {skills.length > 0 && (
         <section>
           <h2>Special skills</h2>
           {skills.map((s) => (
@@ -133,7 +146,10 @@ export default function PrintResume() {
             </p>
           ))}
         </section>
+        )}
       </div>
+      </>
+      )}
     </div>
   );
 }

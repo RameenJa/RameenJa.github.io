@@ -9,7 +9,10 @@ import { book, bookFilters, clips } from "@/content/site";
 export default function PortfolioBrowser() {
   const [filter, setFilter] = useState<(typeof bookFilters)[number]>("All");
   const shown = filter === "All" ? book : book.filter((p) => p.tag === filter);
-  const showMotion = filter === "All" || filter === "Motion";
+  // Only when there is actually footage to show. `filter` is typed from
+  // bookFilters, which no longer contains "Motion", so the clip section
+  // just follows whether clips exist at all.
+  const showMotion = clips.length > 0;
 
   return (
     <>

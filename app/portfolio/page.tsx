@@ -13,7 +13,7 @@ export default function PortfolioPage() {
     <>
       <PageHeader
         title="The book"
-        lede="Editorial, campaign and beauty, with motion work at the bottom. Filter by category, or open any frame full screen."
+        lede="Portfolio and personal work. Filter by category, or open any frame full screen — arrow keys move between them."
       />
       <section className="gutter" style={{ paddingBottom: "var(--section)" }}>
         <PortfolioBrowser />

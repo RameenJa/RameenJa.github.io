@@ -46,11 +46,11 @@ export const person = {
   last: "Jafri",
   roles: ["Actor", "Model"],
   /** Shown under the name on the home page. One line, no adjectives. */
-  strapline: "Film, television and campaign work. Based in San Francisco, travelling for the right job.",
+  strapline: "Film and brand work, based in San Francisco. Currently taking on background, campaign and social shoots while building an audition reel.",
   location: "San Francisco, CA",
   /** Set to null when not currently available. */
-  availability: "Available for bookings", // PLACEHOLDER
-  email: "hello@rameenjafri.com", // PLACEHOLDER
+  availability: "Available for bookings",
+  email: "hello@rameenjafri.com", // PLACEHOLDER — set your real booking address
   instagram: "https://instagram.com/", // PLACEHOLDER
   imdb: null as string | null, // PLACEHOLDER — paste the IMDb URL when there is one
   /** Leave `agency: null` if unrepresented; the contact block adapts. */
@@ -61,40 +61,54 @@ export const person = {
 /* Model measurements follow the standard comp-card set: height,
    bust/waist/hips, dress, shoe, hair, eyes.                       */
 
+/**
+ * NEEDS YOUR NUMBERS. Deliberately empty rather than guessed — a wrong
+ * measurement wastes a booker's time and yours. Every section on the site
+ * that reads these hides itself while the list is empty, so the page stays
+ * clean until you fill them in. See YOUR-CONTENT.md.
+ *
+ * Fill in like: { label: "Height", value: "5′5″ / 165 cm" }
+ */
 export const stats: { label: string; value: string }[] = [
-  { label: "Height", value: "5′7″ / 170 cm" }, // PLACEHOLDER
-  { label: "Bust", value: "32″ / 81 cm" }, // PLACEHOLDER
-  { label: "Waist", value: "24″ / 61 cm" }, // PLACEHOLDER
-  { label: "Hips", value: "34″ / 86 cm" }, // PLACEHOLDER
-  { label: "Dress", value: "US 2 / EU 34" }, // PLACEHOLDER
-  { label: "Shoe", value: "US 7.5 / EU 38" }, // PLACEHOLDER
-  { label: "Hair", value: "Black" }, // PLACEHOLDER
-  { label: "Eyes", value: "Dark brown" }, // PLACEHOLDER
+  // { label: "Height", value: "" },
+  // { label: "Bust",   value: "" },
+  // { label: "Waist",  value: "" },
+  // { label: "Hips",   value: "" },
+  // { label: "Dress",  value: "" },
+  // { label: "Shoe",   value: "" },
+  // { label: "Hair",   value: "" },
+  // { label: "Eyes",   value: "" },
 ];
 
+/** Same rule: only what is verifiably true. */
 export const castingFacts: { label: string; value: string }[] = [
-  { label: "Union", value: "SAG-AFTRA eligible" }, // PLACEHOLDER
-  { label: "Plays age", value: "21 – 30" }, // PLACEHOLDER
-  { label: "Accents", value: "Neutral American, British RP, Urdu-inflected English" }, // PLACEHOLDER
-  { label: "Languages", value: "English (native), Urdu (native), Hindi (fluent)" }, // PLACEHOLDER
-  { label: "Work auth.", value: "US work authorised" }, // PLACEHOLDER
-  { label: "Travel", value: "Passport current, will travel" }, // PLACEHOLDER
+  { label: "Based in", value: "San Francisco, CA" },
+  // { label: "Union",      value: "" },  // SAG-AFTRA / eligible / non-union
+  // { label: "Plays age",  value: "" },
+  // { label: "Accents",    value: "" },
+  // { label: "Languages",  value: "" },
+  // { label: "Work auth.", value: "" },
 ];
 
 /* ---------- Reel ---------- */
 
-export const reel = {
-  src: "/video/reel.mp4",
-  poster: "/video/reel-poster.jpg",
-  title: "Showreel", // PLACEHOLDER footage
-  meta: "2026 · 1 min 12 sec",
-};
+/**
+ * Set to `null` until the audition reel exists. Everywhere the reel appears
+ * falls back to an honest "in production" note rather than showing footage
+ * that isn't hers.
+ *
+ * When the reel is ready: drop `reel.mp4` and `reel-poster.jpg` into
+ * public/video/ and uncomment the object below.
+ */
+export const reel: { src: string; poster: string; title: string; meta: string } | null = null;
+// export const reel = {
+//   src: "/video/reel.mp4",
+//   poster: "/video/reel-poster.jpg",
+//   title: "Audition reel",
+//   meta: "2026 · 1 min",
+// };
 
-export const clips: Clip[] = [
-  { src: "/video/clip-01.mp4", poster: "/video/clip-01-poster.jpg", title: "Dramatic reel", meta: "Scene work · 0:48" }, // PLACEHOLDER
-  { src: "/video/clip-02.mp4", poster: "/video/clip-02-poster.jpg", title: "Commercial reel", meta: "Brand work · 0:36" }, // PLACEHOLDER
-  { src: "/video/clip-03.mp4", poster: "/video/clip-03-poster.jpg", title: "Motion test", meta: "Studio · 0:22" }, // PLACEHOLDER
-];
+export const clips: Clip[] = [];
 
 /* ---------- Headshots ---------- */
 /* Alt text describes the frame, not the file. It is part of the voice. */
@@ -102,12 +116,10 @@ export const clips: Clip[] = [
 /* Headshots render on a forced 3:4 grid, where uniformity is the point, so
    `w`/`h` here are only used by the lightbox. */
 export const headshots: Photo[] = [
-  { src: "/photos/headshots/headshot-01.jpg", alt: "Theatrical headshot, low key, three-quarter turn to camera", w: 1400, h: 1960, caption: "Theatrical" },
-  { src: "/photos/headshots/headshot-02.jpg", alt: "Warm natural-light headshot, direct eye line", w: 1400, h: 2099, caption: "Commercial" },
-  { src: "/photos/headshots/headshot-03.jpg", alt: "Black and white beauty headshot, hard side light", w: 1400, h: 2100, caption: "Beauty" },
-  { src: "/photos/headshots/headshot-04.jpg", alt: "Outdoor headshot, soft overcast light, hair down", w: 1400, h: 2097, caption: "Natural" },
-  { src: "/photos/headshots/headshot-05.jpg", alt: "Studio headshot on grey seamless, shoulders square", w: 1400, h: 1750, caption: "Studio" },
-  { src: "/photos/headshots/headshot-06.jpg", alt: "Close portrait, minimal makeup, neutral expression", w: 1400, h: 2100, caption: "Digitals" },
+  { src: "/photos/headshots/headshot-01.jpg", alt: "Headshot in a black top against a warm wall, direct eye line", w: 1000, h: 1500, caption: "Natural light" },
+  { src: "/photos/headshots/headshot-02.jpg", alt: "Headshot in a blue-green top, smiling to camera", w: 1000, h: 1500, caption: "Commercial" },
+  { src: "/photos/headshots/headshot-03.jpg", alt: "Headshot in a rose satin kurta, natural light", w: 1000, h: 1500, caption: "Colour" },
+  { src: "/photos/headshots/headshot-04.jpg", alt: "Styled portrait in gold embroidery, hair swept back", w: 1125, h: 1500, caption: "Styled" },
 ];
 
 /* ---------- The book ---------- */
@@ -117,58 +129,76 @@ export const headshots: Photo[] = [
    you swap a file, update the pair. The mix of ratios is deliberate: twelve
    identical 2:3 frames read as a database, not a book. */
 export const book: Photo[] = [
-  { src: "/photos/book/book-01.jpg", alt: "Street editorial, slip dress against a wet pavement", w: 1600, h: 2000, tag: "Editorial", caption: "Untitled series", credit: "Ph. — TBC" },
-  { src: "/photos/book/book-02.jpg", alt: "Beauty close-up against a saturated red ground", w: 1600, h: 2400, tag: "Beauty", caption: "Colour study", credit: "Ph. — TBC" },
-  { src: "/photos/book/book-03.jpg", alt: "Tailoring editorial, checked blazer, hands in pockets", w: 1600, h: 1600, tag: "Editorial", caption: "Tailoring", credit: "Ph. — TBC" },
-  { src: "/photos/book/book-04.jpg", alt: "Hair in motion, black and white, backlit", w: 1600, h: 2130, tag: "Beauty", caption: "Movement", credit: "Ph. — TBC" },
-  { src: "/photos/book/book-05.jpg", alt: "Oversized grey coat, studio, arms folded", w: 1600, h: 2400, tag: "Campaign", caption: "Outerwear", credit: "Ph. — TBC" },
-  { src: "/photos/book/book-06.jpg", alt: "Cobalt suit on a bright sunlit wall, seated", w: 1600, h: 1070, tag: "Campaign", caption: "Colour block", credit: "Ph. — TBC" },
-  { src: "/photos/book/book-07.jpg", alt: "Documentary frame, walking a narrow street", w: 1600, h: 2000, tag: "Editorial", caption: "On location", credit: "Ph. — TBC" },
-  { src: "/photos/book/book-08.jpg", alt: "Black and white portrait, shoulder turned away", w: 1600, h: 2400, tag: "Editorial", caption: "Monochrome", credit: "Ph. — TBC" },
-  { src: "/photos/book/book-09.jpg", alt: "Studio beauty frame, hard light across the cheekbone", w: 1600, h: 2130, tag: "Beauty", caption: "Studio light", credit: "Ph. — TBC" },
-  { src: "/photos/book/book-10.jpg", alt: "Campaign frame on a clean seamless, full length", w: 1600, h: 1600, tag: "Campaign", caption: "Seamless", credit: "Ph. — TBC" },
-  { src: "/photos/book/book-11.jpg", alt: "Amber scarf, low sun, eyes to camera", w: 1600, h: 2400, tag: "Editorial", caption: "Golden hour", credit: "Ph. — TBC" },
-  { src: "/photos/book/book-12.jpg", alt: "Cinematic frame, shallow depth, practical light behind", w: 1600, h: 900, tag: "Motion", caption: "Film still", credit: "Dir. — TBC" },
+  { src: "/photos/book/book-01.jpg", alt: "Bridal portrait in red and gold, looking back over the shoulder", w: 1200, h: 1800, tag: "Beauty", caption: "Bridal" },
+  { src: "/photos/book/book-02.jpg", alt: "Red and gold lehenga spread wide, shot from below against an open sky", w: 1200, h: 1800, tag: "Editorial", caption: "Movement" },
+  { src: "/photos/book/book-03.jpg", alt: "Beside a red telephone box on Westminster Bridge Road, Big Ben behind", w: 1200, h: 1800, tag: "Editorial", caption: "London" },
+  { src: "/photos/book/book-04.jpg", alt: "At the railings of Buckingham Palace in a black top and denim", w: 1200, h: 1800, tag: "Editorial", caption: "Westminster" },
+  { src: "/photos/book/book-05.jpg", alt: "Walking Whitehall in the afternoon sun, Big Ben in the distance", w: 1200, h: 1800, tag: "Editorial", caption: "On the street" },
+  { src: "/photos/book/book-06.jpg", alt: "Outside St Giles' Cathedral in Edinburgh, sunglasses pushed up", w: 1200, h: 1800, tag: "Editorial", caption: "Edinburgh" },
 ];
 
-export const bookFilters = ["All", "Editorial", "Campaign", "Beauty", "Motion"] as const;
+/**
+ * Only the tags actually in use. A filter pill that always returns nothing
+ * is worse than no pill: it reads as a broken page.
+ */
+export const bookFilters = ["All", "Editorial", "Beauty"] as const;
 
 /* ---------- Credits ---------- */
 
+/**
+ * Real work only. Roles are described exactly as they were: "Background
+ * artist" is not padded into anything else, and a social shoot is called a
+ * social shoot. Casting checks, and one inflated credit costs more than ten
+ * missing ones.
+ *
+ * `still` points at a frame from the job. Leave it out until there is one.
+ */
 export const credits: Credit[] = [
-  // PLACEHOLDER — replace every row with real work.
-  { year: "2026", title: "The Quiet Part", role: "Noor (Supporting)", house: "Dir. A. Rahman · Feature", kind: "Film", still: "/photos/film/still-01.jpg", note: "Premiered at a regional festival circuit." },
-  { year: "2026", title: "Meridian", role: "Zoya (Recurring)", house: "Streaming limited series", kind: "Television", still: "/photos/film/still-02.jpg" },
-  { year: "2025", title: "Fall / Winter Campaign", role: "Principal", house: "Global apparel brand", kind: "Campaign", still: "/photos/film/still-03.jpg", note: "Print, out-of-home and social cutdowns." },
-  { year: "2025", title: "Everyday Ritual", role: "Lead", house: "National beauty spot, 30s", kind: "Commercial", still: "/photos/film/still-04.jpg" },
-  { year: "2025", title: "Rooms We Left", role: "Sara (Lead)", house: "Short film · 18 min", kind: "Film" },
-  { year: "2024", title: "Resort '25 Lookbook", role: "Principal", house: "Independent label", kind: "Campaign" },
-  { year: "2024", title: "Static", role: "Featured", house: "Music video, dir. J. Okonkwo", kind: "Music Video" },
-  { year: "2023", title: "A House in Lahore", role: "Ayesha", house: "Regional theatre, 6-week run", kind: "Theatre" },
+  {
+    year: "2026",
+    title: "Zuri",
+    role: "Model",
+    house: "Clothing brand · social campaign",
+    kind: "Campaign",
+    note: "Shot 14 July 2026.",
+  },
+  {
+    year: "2026",
+    title: "Waba Grill",
+    role: "Talent",
+    house: "Brand social shoot",
+    kind: "Campaign",
+    note: "Shot 23 June 2026.",
+  },
+  {
+    year: "2026",
+    title: "Freddie",
+    role: "Background artist",
+    house: "Feature film",
+    kind: "Film",
+    note: "Filmed 19 June 2026.",
+  },
 ];
 
-/** Brands and productions shown as a credibility wall. Text only, set in the display face. */
-export const clientWall: string[] = [
-  // PLACEHOLDER
-  "Meridian", "Atelier Sud", "Kaya Beauty", "Northbound", "Studio Fenn", "Cormo", "Lyra Films", "Halcyon",
-];
+/** Brands and productions shown as a wall of names. Real ones only. */
+export const clientWall: string[] = ["Freddie", "Waba Grill", "Zuri"];
 
 /* ---------- Résumé ---------- */
 
+/** Empty until there is real training to list. The section hides itself. */
 export const training: { year: string; what: string; where: string }[] = [
-  // PLACEHOLDER
-  { year: "2024 – 2026", what: "Meisner technique, two-year conservatory", where: "Studio TBC, San Francisco" },
-  { year: "2025", what: "On-camera audition intensive", where: "Casting workshop, Los Angeles" },
-  { year: "2024", what: "Voice and dialects", where: "Private coaching" },
-  { year: "2023", what: "Movement for camera", where: "Workshop series" },
+  // { year: "2026", what: "", where: "" },
 ];
 
+/**
+ * Only things you'd be happy to be asked to do on the day. A skill listed
+ * and then not delivered on set is worse than never listing it.
+ */
 export const skills: { group: string; items: string[] }[] = [
-  // PLACEHOLDER
-  { group: "Performance", items: ["Meisner", "Improvisation", "Scene study", "Cold reading", "Self-tape (full home setup)"] },
-  { group: "Movement", items: ["Classical Kathak", "Contemporary", "Yoga (intermediate)", "Horse riding", "Swimming"] },
-  { group: "Voice", items: ["Neutral American", "British RP", "Urdu-inflected English", "Voiceover", "Singing (mezzo)"] },
-  { group: "Other", items: ["Full clean driving licence", "Manual transmission", "Calligraphy", "Basic stage combat"] },
+  // { group: "Performance", items: [] },
+  // { group: "Movement",    items: [] },
+  // { group: "Voice",       items: [] },
+  // { group: "Other",       items: [] },
 ];
 
 /* ---------- Downloads ---------- */

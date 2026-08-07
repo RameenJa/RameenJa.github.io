@@ -15,7 +15,7 @@ export default function HeadshotsPage() {
     <>
       <PageHeader
         title="Headshots"
-        lede="Theatrical, commercial and beauty, plus digitals shot in natural light without makeup. Click any frame for full screen; arrow keys move between them."
+        lede="Current headshots. Click any frame for full screen; arrow keys move between them. All four download together at full resolution."
         aside={
           zip && (
             <a
