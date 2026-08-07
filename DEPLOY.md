@@ -3,51 +3,72 @@
 Free hosting on GitHub Pages, pointed at the domain.com domain. Free HTTPS too.
 Once this is set up, every `git push` republishes the site in about two minutes.
 
-You need to do steps 1, 2 and 4 yourself (they need your GitHub password and
-your domain.com login). Step 3 is one command.
+The repository is named `RameenJa.github.io` on purpose. A repo with that exact
+name is served at the **root** of the domain, so the site works properly at
+`https://rameenja.github.io` with no sub-path and no extra configuration.
+
+The git remote is already set. You need to do step 1 (sign in), step 2 (create
+the repo) and step 5 (DNS). Everything else is one command.
 
 ---
 
-## 1. Create the repository
+## 1. Sign in to GitHub from the terminal
 
-On GitHub, signed in as your new account:
-
-1. Go to **[github.com/new](https://github.com/new)**.
-2. **Repository name:** `rameen-portfolio`
-3. Leave it **Public**. Pages is free on public repos; private repos need a paid plan.
-4. Do **not** tick "Add a README", "Add .gitignore", or "Choose a license". The
-   repo here already has files, and those options would collide with them.
-5. **Create repository.**
-
-## 2. Push this folder to it
-
-Replace `YOUR-USERNAME` with your GitHub username:
+Run this and follow the prompts — pick **GitHub.com**, **HTTPS**, and
+**"Login with a web browser"**. It prints a code, opens GitHub, and you paste
+the code there.
 
 ```bash
-cd /Users/main/rameen-portfolio && git remote add origin https://github.com/YOUR-USERNAME/rameen-portfolio.git && git branch -M main && git push -u origin main
+gh auth login
 ```
 
-GitHub will ask you to sign in. If it asks for a password, it wants a
-**personal access token**, not your account password: create one at
-**Settings → Developer settings → Personal access tokens → Tokens (classic)**,
-tick the `repo` and `workflow` scopes, and paste the token as the password.
+This stores a token in your Mac's keychain. It's the safest option: your
+password never gets typed into a terminal and never leaves your machine.
 
-## 3. Turn Pages on
+> No `gh` installed? `brew install gh` first. Or skip this and let git prompt
+> you at step 3, using a **personal access token** as the password (create one
+> at **Settings → Developer settings → Personal access tokens → Tokens
+> (classic)** with the `repo` and `workflow` scopes). Your account password on
+> its own will not work.
+
+## 2. Create the repository
+
+```bash
+gh repo create RameenJa.github.io --public --description "Rameen Jafri — acting and modelling portfolio"
+```
+
+Or on the web: **[github.com/new](https://github.com/new)**, name it exactly
+`RameenJa.github.io`, leave it **Public** (Pages is free on public repos), and
+do **not** tick "Add a README", ".gitignore" or "license" — this folder already
+has files and those would collide.
+
+## 3. Push
+
+```bash
+cd /Users/main/rameen-portfolio && git push -u origin main
+```
+
+## 4. Turn Pages on
 
 In the repo: **Settings → Pages → Build and deployment → Source →
 "GitHub Actions"**.
 
 That's the only setting. The workflow in `.github/workflows/deploy.yml` does
-the rest. Watch it run under the **Actions** tab. When it goes green the site
-is live at `https://YOUR-USERNAME.github.io/rameen-portfolio/`.
+the rest. Watch it under the **Actions** tab. When it goes green the site is
+live at `https://rameenja.github.io`.
 
-> If that first URL loads with no styling or images, it's the sub-path: see
-> **Troubleshooting** below. Connecting the custom domain in step 4 removes
-> the sub-path entirely, so it's usually simplest to just do step 4.
+Or from the terminal:
 
-## 4. Connect the domain.com domain
+```bash
+gh api -X POST repos/RameenJa/RameenJa.github.io/pages -f build_type=workflow
+```
 
-### 4a. Tell GitHub the domain
+## 5. Connect the domain.com domain
+
+This step is optional. The site is already live and free at
+`rameenja.github.io`. Do this when you want it on your own domain.
+
+### 5a. Tell GitHub the domain
 
 Repo → **Settings → Pages → Custom domain** → type the domain (for example
 `rameenjafri.com`) → **Save**.
@@ -55,7 +76,7 @@ Repo → **Settings → Pages → Custom domain** → type the domain (for examp
 This writes a `CNAME` file into the repo. Leave it there; it's how Pages knows
 which domain to answer for.
 
-### 4b. Add the DNS records at domain.com
+### 5b. Add the DNS records at domain.com
 
 Sign in to domain.com → **My Account → Domains** → click the domain →
 **DNS & Nameservers → DNS Records**.
@@ -74,15 +95,15 @@ Then **one CNAME record** so the `www` version works too:
 
 | Type | Host | Points to |
 |---|---|---|
-| CNAME | `www` | `YOUR-USERNAME.github.io` |
+| CNAME | `www` | `RameenJa.github.io` |
 
-The trailing dot on `YOUR-USERNAME.github.io.` is fine if domain.com adds one.
+The trailing dot on `RameenJa.github.io.` is fine if domain.com adds one.
 
 **Delete any existing A record or CNAME for `@` or `www`** first, including the
 parking page domain.com sets up by default. Two conflicting records for the same
 host is the single most common reason this doesn't work.
 
-### 4c. Wait, then turn on HTTPS
+### 5c. Wait, then turn on HTTPS
 
 DNS takes anywhere from ten minutes to a few hours to propagate. Check progress:
 
@@ -94,7 +115,7 @@ When that prints the four `185.199.x.153` addresses, go back to
 **Settings → Pages** and tick **Enforce HTTPS**. If the box is greyed out,
 GitHub is still issuing the certificate; check again in an hour.
 
-### 4d. Update the site's own URL
+### 5d. Update the site's own URL
 
 Open [`content/site.ts`](content/site.ts), set `siteUrl` to the real domain, then:
 
@@ -128,12 +149,10 @@ cd /Users/main/rameen-portfolio && npm run build && npm run downloads
 
 ## Troubleshooting
 
-**Site loads as unstyled text at `username.github.io/rameen-portfolio/`.**
-The site is built for a domain root, not a sub-path. Connecting the custom
-domain (step 4) fixes it. If you want the `github.io` URL to work properly on
-its own instead, add `basePath: "/rameen-portfolio"` to
-[`next.config.ts`](next.config.ts) and push. Remove it again when you connect
-the domain.
+**Site loads as unstyled text.** This only happens if the repo is named
+something other than `RameenJa.github.io`, which puts the site on a sub-path
+the build doesn't expect. Rename it in **Settings → General**, or add
+`basePath: "/<repo-name>"` to [`next.config.ts`](next.config.ts).
 
 **Actions tab shows a red X.** Click the run, then the failed step. A failure
 in `npm ci` means `package-lock.json` wasn't committed; a failure in
