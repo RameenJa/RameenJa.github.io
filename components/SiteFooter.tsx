@@ -30,7 +30,7 @@ export default function SiteFooter() {
           <div>
             <p className="label mb-5">Pages</p>
             <ul className="space-y-1.5">
-              {nav.map((item) => (
+              {[...nav, { href: "/contact", label: "Contact" }].map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}

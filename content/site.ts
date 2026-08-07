@@ -180,6 +180,32 @@ export const downloads: { label: string; file: string; meta: string }[] = [
   { label: "Headshots", file: "/downloads/rameen-jafri-headshots.zip", meta: "ZIP · print resolution" }, // PLACEHOLDER file
 ];
 
+/* ---------- Contact form ---------- */
+/**
+ * GitHub Pages serves static files, so a form needs a third-party endpoint
+ * to receive submissions. Until one is set here, the form falls back to
+ * opening a pre-filled email — it always works, it just costs the sender a
+ * step on mobile.
+ *
+ * To switch it on, pick either service (both have a free tier that covers a
+ * portfolio's volume) and paste the URL below:
+ *
+ *   Formspree   https://formspree.io  →  https://formspree.io/f/xxxxxxxx
+ *   Web3Forms   https://web3forms.com →  https://api.web3forms.com/submit
+ *
+ * Web3Forms also needs its access key; put it in `formAccessKey`.
+ */
+export const formEndpoint: string | null = null; // PLACEHOLDER
+export const formAccessKey: string | null = null; // Web3Forms only
+
+export const enquiryTypes = [
+  "Casting / audition",
+  "Campaign or brand",
+  "Editorial",
+  "Agency representation",
+  "Something else",
+] as const;
+
 /* ---------- Navigation ---------- */
 
 export const nav = [

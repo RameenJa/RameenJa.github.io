@@ -74,14 +74,15 @@ export default function SiteNav() {
               </Link>
             );
           })}
-          <a
-            href={`mailto:${person.email}`}
+          <Link
+            href="/contact"
             data-cursor-target="link"
+            aria-current={pathname === "/contact" ? "page" : undefined}
             className="rounded-full px-5 py-2.5 text-[0.8125rem] font-medium tracking-[0.06em] uppercase transition-transform duration-300 hover:-translate-y-0.5"
             style={{ background: "var(--color-accent-strong)", color: "var(--color-bg)" }}
           >
             Contact
-          </a>
+          </Link>
         </nav>
 
         <button
@@ -109,9 +110,13 @@ export default function SiteNav() {
               {item.label}
             </Link>
           ))}
-          <a href={`mailto:${person.email}`} className="display py-2 text-[2rem]">
+          <Link
+            href="/contact"
+            className="display py-2 text-[2rem]"
+            style={{ color: pathname === "/contact" ? "var(--color-accent-ink)" : "var(--color-ink)" }}
+          >
             Contact
-          </a>
+          </Link>
         </div>
       )}
     </header>
